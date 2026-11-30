@@ -30,6 +30,8 @@ Do not add a red "at risk" tile, a fake map, or a countdown.
 ## Board-specific
 
 - **Homepage:** combined KPIs, Protection strip, setup checklist driven by `setup.home`, Checks for both lanes. How it works bullet (Homepage only): "Harden your phone and mail first, then we go deeper into protecting your identity."
+- **Homepage How it works letters bullet:** "I draft letters and reports for you (demand letters, stop-contact letters, FTC complaints). Nothing is sent or filed until you say yes."
+- **Be advised FTC / government impersonator clause:** callers pretending to be the FTC or "the government" who say your money is at risk and tell you to move it to a "safe" account, or who promise to get back money you lost if you pay a fee first.
 - **Homepage Evidence copy:** "Every spam call or text you report gets saved as evidence. When there's enough, I can write a letter or report for you, like a complaint to the FTC or a demand letter. Nothing is sent until you say yes. Your letters show up in a Letters tab once there's a draft." Do not use a raw `\u2192` (or other `\uXXXX`) in JSX text — it shows as those characters on the page. Use a real character or put the escape in a JavaScript string.
 - **Phone:** opt-out pie, evidence pie and geography bars (omit a zero "elsewhere US" bar or mention 0 in text), Letters tab when `letters` is non-zero, STOP clocks from `phone_evidence.stop_clocks`.
 - **Email:** verdict pie, receipts (including `receipts_filed` and an FTC report number when present), empty who-sold globe until pins exist.

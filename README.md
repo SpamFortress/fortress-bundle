@@ -1,6 +1,12 @@
 Verified tool and data bundle for the Phone Fortress and Email Fortress bots.
 
-The 1.2.12 tools package is `fortress-bundle-1.2.12.tar` on the `v1.2.12` tag (after the owner tags it). It is the 1.2.11 bundle plus autofill and draft-card handoffs for FTC/IC3/FCC forms, Do Not Sell and demand letters, and forward-to-bot filter setup. Before installing anything, the bots check its SHA-256 fingerprint:
+The 1.2.13 tools package is `fortress-bundle-1.2.13.tar` on the `v1.2.13` tag (after the owner tags it). It is the 1.2.12 bundle plus check-status page refresh, status-page templates, a property-records section in the credit freeze planner, and clearer letters / Be advised wording. Before installing anything, the bots check its SHA-256 fingerprint:
+
+```
+7d1db617b5bf8fff25d1abaac18341f3ab39cc584c70106239ce80fc75927799  fortress-bundle-1.2.13.tar
+```
+
+The 1.2.12 package remains on the `v1.2.12` tag, unchanged:
 
 ```
 1e0f2994d8d8a81beacf5f42f9f6be62ae6ef4ee4545ecae220198355124e0bf  fortress-bundle-1.2.12.tar
