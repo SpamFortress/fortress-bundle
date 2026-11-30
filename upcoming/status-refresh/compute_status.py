@@ -1250,7 +1250,7 @@ def checks(now: datetime, ident: dict) -> dict:
             # A date with no clock must not be formatted as 12:00 AM.
             if re.fullmatch(r"20\d\d-\d\d-\d\d", s):
                 dtonly = datetime.strptime(s, "%Y-%m-%d")
-                return f"{dtonly.strftime('%b %-d, %Y')} (date only in the local log)"
+                return f"{dtonly.strftime('%b %-d, %Y')} (date only)"
         dt = parse_dt(raw if isinstance(raw, str) else None)
         if dt:
             return fmt_pt(dt)
@@ -1384,9 +1384,9 @@ def checks(now: datetime, ident: dict) -> dict:
             "last_source": "inbox-scan/scan-log.json",
         },
     ]
-    # Status column copy: confirmed last run stays "Scheduled"; unknown stays scheduled but is labeled unverified.
+    # Status column copy: confirmed last run stays "Scheduled"; unknown stays scheduled but is labeled Unverified.
     for row in phone_checks + email_checks:
-        row["label"] = "Scheduled" if row.get("state") == "ok" else "Scheduled (unverified)"
+        row["label"] = "Scheduled" if row.get("state") == "ok" else "Unverified"
     omitted = [
         {"name": "Fortress update check", "why": "Stays on Spam Fortress"},
         {"name": "Marketplace scout", "why": "Stays on Spam Fortress"},

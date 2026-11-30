@@ -68,8 +68,8 @@
    "sha256": "4cb605262a4cdeb64712108fe40c1fb2b13f3770bb7c90ea56bce2bed31b2272"
   },
   "assets/data/page-templates.md": {
-   "bytes": 4775,
-   "sha256": "39df18e591fdd35d1d1cdb8fa845d775a5b57bea62ae504d0956e539df8f865e"
+   "bytes": 7575,
+   "sha256": "03b5af738f5201240bad0496b1c4bb29f9e0a6aacd6ff0b3fe523428659984a3"
   },
   "assets/data/page-urls.template.json": {
    "bytes": 62,
@@ -84,8 +84,8 @@
    "sha256": "07d8dc0ec892bf757d0294a9b7171e68077b3dd1e40512cf12c8b4166e89f50d"
   },
   "assets/data/status-refresh.md": {
-   "bytes": 4134,
-   "sha256": "e5a26b9e7f785ce2560627ead63e93472d71fbdc86a50fcbdd9180537ebd3a92"
+   "bytes": 6724,
+   "sha256": "9dd87dc1cd0df95769cbf77eda90d77b25780c0c014d077c1e7e3a76bf56f4e3"
   },
   "assets/data/us-states.json": {
    "bytes": 62010,
@@ -105,15 +105,15 @@
   },
   "assets/manifest.json": {
    "bytes": 3687,
-   "sha256": "36968131bb09ba324a8a62c3d1e1432a1dcc7616ad283f22608a831989df851d"
+   "sha256": "b2af0b2fa58a7fd7be8b2b827f9a87ba9139041902d37f6eed9d942e246d42e3"
   },
   "assets/tools/caregiver_state.py": {
    "bytes": 80497,
    "sha256": "4475095507a45c9ec371db9e6915176082bac4e798a3fb1a72576c94361fe778"
   },
   "assets/tools/compute_status.py": {
-   "bytes": 79175,
-   "sha256": "6013719bf42dbd8b21d82a57632a469222f1c46624dc772ebf2f95fd55575532"
+   "bytes": 79146,
+   "sha256": "dd128ac0ff1be27f9b834df6b8f3528a3b56ce5ce24e3213c79f9e8820f0ca19"
   },
   "assets/tools/deadline-clocks.py": {
    "bytes": 32840,
