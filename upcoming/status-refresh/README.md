@@ -29,6 +29,8 @@ Label/count tables (two columns, a name and a number) must use `max-width: 360px
 
 On the Homepage Evidence tab, use: `Every spam call or text you report gets saved as evidence. When there's enough, I can write a letter or report for you, like a complaint to the FTC or a demand letter. Nothing is sent until you say yes. Your letters show up in a Letters tab once there's a draft.` Never put a raw `\uXXXX` escape in JSX text (it renders as those characters); use the real character or a JavaScript string.
 
+Checks Status labels come from `compute_status.py`: `Scheduled` when `state` is `ok`, `Scheduled (unverified)` when it is not. The Checks tab key is: `Green = confirmed from logs. Hollow = scheduled but last run not confirmed.`
+
 ## Requirements covered here
 
 1. `status.json` is sanitized: no personal names, emails, phone numbers, street addresses, dates of birth, or evidence IDs that embed a number.

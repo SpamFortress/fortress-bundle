@@ -944,6 +944,9 @@ def checks(now: datetime, ident: dict) -> dict:
             "last_source": "inbox-scan/scan-log.json",
         },
     ]
+    # Status column copy: confirmed last run stays "Scheduled"; unknown stays scheduled but is labeled unverified.
+    for row in phone_checks + email_checks:
+        row["label"] = "Scheduled" if row.get("state") == "ok" else "Scheduled (unverified)"
     omitted = [
         {"name": "Fortress update check", "why": "Stays on Spam Fortress"},
         {"name": "Marketplace scout", "why": "Stays on Spam Fortress"},

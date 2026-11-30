@@ -12,6 +12,7 @@ Blank, reusable shape for the four boards: Homepage, Phone, Email, and Elder. A 
 - US-only wording (US catalog, TCPA/7726, three US credit bureaus, state-law reject) only when `identity.is_us` is true.
 - Hide empty pies and a Letters tab until data exists. If letters or filed reports are in `status.json`, show them.
 - Label/count tables (two columns: a name and a number, such as Email | Count or Evidence | Count) must be wrapped at `max-width: 360px` so the number sits next to the label. Do not stretch them to the page width. Leave multi-column Checks, Letters, and Status | Count | Meaning tables at their existing width.
+- Checks Status column: a confirmed last run shows "Scheduled" with a green filled dot; an unconfirmed last run shows "Scheduled (unverified)" with a hollow dot. Key under the table: "Green = confirmed from logs. Hollow = scheduled but last run not confirmed." The footnote should use the same "Scheduled (unverified)" wording, not an undefined "Unverified" term.
 
 ## Protection strip (status lines, not scare KPIs)
 
