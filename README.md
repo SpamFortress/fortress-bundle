@@ -1,6 +1,12 @@
 Verified tool and data bundle for the Phone Fortress and Email Fortress bots.
 
-The 1.2.13 tools package is `fortress-bundle-1.2.13.tar` on the `v1.2.13` tag (after the owner tags it). It is the 1.2.12 bundle plus check-status page refresh, status-page templates, a property-records section in the credit freeze planner, and clearer letters / Be advised wording. Before installing anything, the bots check its SHA-256 fingerprint:
+The 1.2.14 tools package is `fortress-bundle-1.2.14.tar` on the `v1.2.14` tag (after the owner tags it). It is the 1.2.13 bundle plus FCC 26-67 demand-letter STOP scope, the December 18, 2026 wireless port-out notice and free-lock rule, a California DROP DIY card, and Android fake-call detection with its limits. Before installing anything, the bots check its SHA-256 fingerprint:
+
+```
+eba288f263da4a7cdbdfa5185562ff108df0caafc8ccbf3343b7820a9d69b6e9  fortress-bundle-1.2.14.tar
+```
+
+The 1.2.13 package remains on the `v1.2.13` tag, unchanged:
 
 ```
 7d1db617b5bf8fff25d1abaac18341f3ab39cc584c70106239ce80fc75927799  fortress-bundle-1.2.13.tar
