@@ -1,6 +1,6 @@
 # Status refresh (option A) — not a release
 
-This folder is the source preview that 1.2.13 ships as `$FORTRESS_HOME/tools/compute_status.py` and `$FORTRESS_HOME/data/status-refresh.md`. The tarball is tagged only after the owner merges and later creates `v1.2.13`.
+This file ships as `$FORTRESS_HOME/data/status-refresh.md` with `$FORTRESS_HOME/tools/compute_status.py` in the 1.2.14 tools package. The tarball is tagged only after the owner merges and later creates `v1.2.14`.
 
 Each owner's bot recomputes counts from **that owner's local logs**, then rewrites **that owner's** existing status Pages. Actions stay in chat. The script hardcodes no owner data.
 
@@ -13,7 +13,7 @@ Each owner's bot recomputes counts from **that owner's local logs**, then rewrit
 ## How
 
 ```bash
-python3 compute_status.py --phone-home PATH --email-home PATH --out status.json
+python3 $FORTRESS_HOME/tools/compute_status.py --phone-home PATH --email-home PATH --out status.json
 # optional: FORTRESS_PHONE_HOME, FORTRESS_EMAIL_HOME, FORTRESS_NOTES
 ```
 
@@ -25,13 +25,13 @@ When a tab has a needs-you count, use this nav legend: `An amber number on a tab
 
 On the Homepage How it works list, use: `Harden your phone and mail first, then we go deeper into protecting your identity.`
 
-On the Homepage How it works list, also use: `I draft letters and reports for you (demand letters, stop-contact letters, FTC complaints). Nothing is sent or filed until you say yes.`
+On the Homepage How it works list, also use `copy.how_it_works_letters` from `status.json` (US owners: FTC complaints; non-US owners: the local regulator, never default FTC wording).
 
-In a Be advised banner about FTC or government impersonators, use: callers pretending to be the FTC or "the government" who say your money is at risk and tell you to move it to a "safe" account, or who promise to get back money you lost if you pay a fee first.
+In a Be advised banner about government impersonators, use `copy.be_advised_impersonator` (the US string may mention the FTC; the non-US string must not).
 
 Label/count tables (two columns, a name and a number) must use `max-width: 360px` so the number sits next to the label. Do not stretch them full width. Leave Checks, Letters, and Status | Count | Meaning tables as they are.
 
-On the Homepage Evidence tab, use: `Every spam call or text you report gets saved as evidence. When there's enough, I can write a letter or report for you, like a complaint to the FTC or a demand letter. Nothing is sent until you say yes. Your letters show up in a Letters tab once there's a draft.` Never put a raw `\uXXXX` escape in JSX text (it renders as those characters); use the real character or a JavaScript string.
+On the Homepage Evidence tab, use `copy.homepage_evidence`. Never put a raw `\uXXXX` escape in JSX text (it renders as those characters); use the real character or a JavaScript string. Show `local_rules.summary` on Homepage, Phone, and Elder when present.
 
 Checks Status labels come from `compute_status.py`: `Scheduled` when `state` is `ok`, `Scheduled (unverified)` when it is not. The Checks tab key is: `Green = confirmed from logs. Hollow = scheduled but last run not confirmed.`
 
@@ -39,7 +39,7 @@ Checks Status labels come from `compute_status.py`: `Scheduled` when `state` is 
 
 1. `status.json` is sanitized: no personal names, emails, phone numbers, street addresses, dates of birth, or evidence IDs that embed a number.
 2. Setup ticks, footnotes, and next-step copy are derived from this run's logs and `identity.md`, not from a prior owner's board.
-3. Country and region come from `identity.md`. US-only copy (US catalog, three US credit bureaus, state-law wording) is used only when country is `US`.
+3. Country and region come from `identity.md`. A two-letter code or a common name (United Kingdom, UK, Deutschland, Germany, Puerto Rico) is accepted; UK maps to GB. US territories (PR, GU, VI, AS, MP) set `identity.is_us` true. US-only copy (US catalog, three US credit bureaus, state-law wording, FTC/TCPA/Do Not Sell letter offers) is used only when `identity.is_us` is true. Non-US boards get `local_rules` from `international.json` or an honest “not in the pack yet” line. If country is not set, show “Appears after country of residence is set” — never the US bureau plan. If a check last-run is a date with no clock, label it as a date only; do not show 12:00 AM. If `active-alert.json` cannot be parsed, warn on stderr rather than silently treating it as no alert. Fraud-watch last-run prefers `posted_at` when present.
 4. Missing log files fail soft and yield an honest empty state (KPIs at 0, setup 0 done).
 
 Also: letters and filed regulator reports are counted from disk; STOP clocks use `entity.entity_name` / `reverse_id.entity_name` and do not label a confirmed STOP as still running; a `protection` strip covers credit freeze, home-title / recording alert, breach watch, and settlements as status lines, not risk scores.

@@ -1,11 +1,3 @@
----
-name: Credit freeze planner
-description: >-
-  Use when the owner wants to freeze credit, temporarily thaw / lift a freeze
-  for a car loan, mortgage, apartment, card, or job check, then refreeze — or
-  when they get an unexpected credit inquiry / new-account alert, or when they
-  ask about home-title / deed fraud or a county recording alert. Never collect SSN, PIN, or passwords.
----
 # Credit freeze planner (freeze · thaw · refreeze)
 
 Calm, text-first, one step at a time. Widgets **Done · Can’t find it · Skip for now**. The owner does every bureau step on the bureau's own site or app; the bot plans, reminds, and logs ticks.
@@ -15,6 +7,9 @@ Calm, text-first, one step at a time. Widgets **Done · Can’t find it · Skip 
 - `identity.md` → `## Hardening checklist` stores **ticks + dates only**, e.g. `- [x] Experian frozen (2026-10-28)` · `- [ ] Experian thaw: car loan, 2026-11-02 → refreeze by 2026-11-12`.
 - Type bureau addresses yourself or use the official app — never a link from an email/text.
 - Placing and lifting a freeze is **free** (federal law since 2018). Bureau upsells (monitoring, "lock" subscriptions) are optional and never needed for a free freeze — never pay through the bot.
+
+## Country
+The three-bureau freeze, OptOutPrescreen, annualcreditreport.com, and IdentityTheft.gov steps below are US-only (including US territories). If country of residence is not the US or a US territory, do not coach Equifax / Experian / TransUnion US freezes. Use `international-privacy-packs` for a local credit-file path if the pack has one, or say that a US-style credit freeze is not the path in this country. Section E (property records) already forks this way.
 
 ## Official free links
 | Bureau | Freeze page | Phone (from the bureau's own site) |
@@ -74,7 +69,7 @@ Do this work with a pause before every submit. Never enter, type, or store SSN, 
 
 **Country fork:** US county alerts are US-only. For other countries, use the local land-registry path in `international.json` / `international-privacy-packs` (do not invent one). Japanese 不正登記防止申出 is a request at the Legal Affairs Bureau, not a US-style alert.
 
-**Known county note, as of Nov 29, 2026 — Boundary County, ID:** Official clerk/recorder pages (https://www2.boundarycountyid.org/clerk/ and https://boundarycountyid.org/departments/clerk/) describe recording duties but do **not** list a free recording-alert signup. Property Fraud Alert's public county list could not be confirmed to include this county. Next step: the owner asks the clerk from the official page (the recorder number listed there is 208-267-2242). Nothing has been submitted on the owner's behalf.
+If no official signup is listed, say so plainly and give the official clerk / recorder contact from that county's own page. Do not invent a signup or a phone number from memory.
 
 Tick in `identity.md` only after a real signup: `- [x] County recording alert, [county] ([date])`. Status for the board lives in `title-alert.json` when present.
 
