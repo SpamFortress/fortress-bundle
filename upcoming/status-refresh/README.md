@@ -25,6 +25,10 @@ When a tab has a needs-you count, use this nav legend: `An amber number on a tab
 
 On the Homepage How it works list, use: `Harden your phone and mail first, then we go deeper into protecting your identity.`
 
+Label/count tables (two columns, a name and a number) must use `max-width: 360px` so the number sits next to the label. Do not stretch them full width. Leave Checks, Letters, and Status | Count | Meaning tables as they are.
+
+On the Homepage Evidence tab, use: `Every spam call or text you report gets saved as evidence. When there's enough, I can write a letter or report for you, like a complaint to the FTC or a demand letter. Nothing is sent until you say yes. Your letters show up in a Letters tab once there's a draft.` Never put a raw `\uXXXX` escape in JSX text (it renders as those characters); use the real character or a JavaScript string.
+
 ## Requirements covered here
 
 1. `status.json` is sanitized: no personal names, emails, phone numbers, street addresses, dates of birth, or evidence IDs that embed a number.
