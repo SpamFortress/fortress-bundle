@@ -5,6 +5,7 @@ Blank, reusable shape for the four boards: Homepage, Phone, Email, and Elder. A 
 ## Shared rules
 
 - Same nav (Homepage / Phone / Email / Elder), KPI tiles, last-refreshed stamp, and "Say check status in chat to refresh."
+- Nav legend when a tab has a needs-you count: "An amber number on a tab means it needs your attention. Hover over a tab for details."
 - Palette: `#5B8DEF`, `#F0876A`, `#F2B65A`.
 - At most two Callouts. Actions stay in chat.
 - No "flip yourself" or "calm setup." No scare copy. No invented pins, geography, or counts.

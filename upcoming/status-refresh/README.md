@@ -21,6 +21,8 @@ Then rewrite the existing Pages in place (`WriteCanvas` / `EditCanvas` on the sa
 
 Put `last_refreshed_stamp` on every board and the line: `Say "check status" in chat to refresh`.
 
+When a tab has a needs-you count, use this nav legend: `An amber number on a tab means it needs your attention. Hover over a tab for details.`
+
 ## Requirements covered here
 
 1. `status.json` is sanitized: no personal names, emails, phone numbers, street addresses, dates of birth, or evidence IDs that embed a number.
