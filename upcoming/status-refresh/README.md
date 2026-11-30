@@ -1,6 +1,6 @@
 # Status refresh (option A) — not a release
 
-This folder is source for a future bundle, not a tagged tarball. Do not treat this pull request as a 1.2.13 release.
+This folder is the source preview that 1.2.13 ships as `$FORTRESS_HOME/tools/compute_status.py` and `$FORTRESS_HOME/data/status-refresh.md`. The tarball is tagged only after the owner merges and later creates `v1.2.13`.
 
 Each owner's bot recomputes counts from **that owner's local logs**, then rewrites **that owner's** existing status Pages. Actions stay in chat. The script hardcodes no owner data.
 
@@ -24,6 +24,10 @@ Put `last_refreshed_stamp` on every board and the line: `Say "check status" in c
 When a tab has a needs-you count, use this nav legend: `An amber number on a tab means it needs your attention. Hover over a tab for details.`
 
 On the Homepage How it works list, use: `Harden your phone and mail first, then we go deeper into protecting your identity.`
+
+On the Homepage How it works list, also use: `I draft letters and reports for you (demand letters, stop-contact letters, FTC complaints). Nothing is sent or filed until you say yes.`
+
+In a Be advised banner about FTC or government impersonators, use: callers pretending to be the FTC or "the government" who say your money is at risk and tell you to move it to a "safe" account, or who promise to get back money you lost if you pay a fee first.
 
 Label/count tables (two columns, a name and a number) must use `max-width: 360px` so the number sits next to the label. Do not stretch them full width. Leave Checks, Letters, and Status | Count | Meaning tables as they are.
 
