@@ -23,6 +23,8 @@ Put `last_refreshed_stamp` on every board and the line: `Say "check status" in c
 
 When a tab has a needs-you count, use this nav legend: `An amber number on a tab means it needs your attention. Hover over a tab for details.`
 
+On the Homepage How it works list, use: `Harden your phone and mail first, then we go deeper into protecting your identity.`
+
 ## Requirements covered here
 
 1. `status.json` is sanitized: no personal names, emails, phone numbers, street addresses, dates of birth, or evidence IDs that embed a number.

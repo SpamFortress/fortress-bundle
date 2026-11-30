@@ -27,7 +27,7 @@ Do not add a red "at risk" tile, a fake map, or a countdown.
 
 ## Board-specific
 
-- **Homepage:** combined KPIs, Protection strip, setup checklist driven by `setup.home`, Checks for both lanes.
+- **Homepage:** combined KPIs, Protection strip, setup checklist driven by `setup.home`, Checks for both lanes. How it works bullet (Homepage only): "Harden your phone and mail first, then we go deeper into protecting your identity."
 - **Phone:** opt-out pie, evidence pie and geography bars (omit a zero "elsewhere US" bar or mention 0 in text), Letters tab when `letters` is non-zero, STOP clocks from `phone_evidence.stop_clocks`.
 - **Email:** verdict pie, receipts (including `receipts_filed` and an FTC report number when present), empty who-sold globe until pins exist.
 - **Elder:** coaching content plus stamp, refresh line, nav badge, and a short Protection / needs-you line. Do not force pies onto Elder.
