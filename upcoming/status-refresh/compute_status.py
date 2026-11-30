@@ -23,6 +23,7 @@ import collections
 import json
 import os
 import re
+import sys
 from datetime import datetime, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -37,6 +38,366 @@ DEFAULT_NOTES = Path("/workspace/fortress-notes")
 PHONE_HOME = DEFAULT_PHONE
 EMAIL_HOME = DEFAULT_EMAIL
 NOTES = DEFAULT_NOTES
+DATA_HOME: Path | None = None
+
+US_TERRITORY_CODES = {"PR", "GU", "VI", "AS", "MP"}
+
+# Common names and aliases -> ISO 3166-1 alpha-2. UK normalizes to GB.
+COUNTRY_ALIASES = {
+    "US": "US", "USA": "US", "UNITED STATES": "US", "UNITED STATES OF AMERICA": "US",
+    "U S": "US", "U S A": "US", "AMERICA": "US",
+    "PR": "PR", "PUERTO RICO": "PR",
+    "GU": "GU", "GUAM": "GU",
+    "VI": "VI", "US VIRGIN ISLANDS": "VI", "U S VIRGIN ISLANDS": "VI",
+    "UNITED STATES VIRGIN ISLANDS": "VI", "VIRGIN ISLANDS": "VI",
+    "AS": "AS", "AMERICAN SAMOA": "AS",
+    "MP": "MP", "NORTHERN MARIANA ISLANDS": "MP", "CNMI": "MP",
+    "GB": "GB", "UK": "GB", "UNITED KINGDOM": "GB", "GREAT BRITAIN": "GB",
+    "BRITAIN": "GB", "ENGLAND": "GB", "SCOTLAND": "GB", "WALES": "GB",
+    "NORTHERN IRELAND": "GB",
+    "DE": "DE", "GERMANY": "DE", "DEUTSCHLAND": "DE",
+    "FEDERAL REPUBLIC OF GERMANY": "DE", "BUNDESREPUBLIK DEUTSCHLAND": "DE",
+    "FR": "FR", "FRANCE": "FR",
+    "CA": "CA", "CANADA": "CA",
+    "AU": "AU", "AUSTRALIA": "AU",
+    "NZ": "NZ", "NEW ZEALAND": "NZ",
+    "IN": "IN", "INDIA": "IN", "BHARAT": "IN",
+    "JP": "JP", "JAPAN": "JP", "NIPPON": "JP", "NIHON": "JP",
+    "BR": "BR", "BRAZIL": "BR", "BRASIL": "BR",
+    "MX": "MX", "MEXICO": "MX", "MÉXICO": "MX", "MEXICO CITY": "MX",
+    "PH": "PH", "PHILIPPINES": "PH", "THE PHILIPPINES": "PH",
+    "KR": "KR", "SOUTH KOREA": "KR", "REPUBLIC OF KOREA": "KR", "KOREA": "KR",
+    "SG": "SG", "SINGAPORE": "SG",
+    "HK": "HK", "HONG KONG": "HK",
+    "MY": "MY", "MALAYSIA": "MY",
+    "AE": "AE", "UAE": "AE", "UNITED ARAB EMIRATES": "AE",
+    "ZA": "ZA", "SOUTH AFRICA": "ZA",
+    "TW": "TW", "TAIWAN": "TW",
+    "IE": "IE", "IRELAND": "IE",
+    "ES": "ES", "SPAIN": "ES", "ESPAÑA": "ES", "ESPANA": "ES",
+    "IT": "IT", "ITALY": "IT", "ITALIA": "IT",
+    "NL": "NL", "NETHERLANDS": "NL", "HOLLAND": "NL",
+    "BE": "BE", "BELGIUM": "BE",
+    "SE": "SE", "SWEDEN": "SE",
+    "NO": "NO", "NORWAY": "NO",
+    "DK": "DK", "DENMARK": "DK",
+    "AT": "AT", "AUSTRIA": "AT", "ÖSTERREICH": "AT", "OSTERREICH": "AT",
+    "CH": "CH", "SWITZERLAND": "CH",
+    "PT": "PT", "PORTUGAL": "PT",
+    "PL": "PL", "POLAND": "PL",
+    "CZ": "CZ", "CZECHIA": "CZ", "CZECH REPUBLIC": "CZ",
+}
+
+REGION_BY_COUNTRY = {
+    "CA": "ca", "GB": "uk", "AU": "au", "NZ": "nz", "BR": "br", "MX": "mx",
+    "JP": "jp", "SG": "sg", "KR": "kr", "PH": "ph", "IN": "in", "HK": "hk",
+    "MY": "my", "AE": "ae", "ZA": "za", "TW": "tw",
+}
+EU_COUNTRIES = {
+    "AT", "BE", "BG", "HR", "CY", "CZ", "DK", "EE", "FI", "FR", "DE", "GR",
+    "HU", "IE", "IT", "LV", "LT", "LU", "MT", "NL", "PL", "PT", "RO", "SK",
+    "SI", "ES", "SE", "IS", "LI", "NO",
+}
+
+
+_INTERNATIONAL_CACHE = None
+
+
+def normalize_country(raw: str | None) -> str | None:
+    """Map a 2-letter code, official name, or common alias to ISO 3166-1 alpha-2.
+
+    UK / United Kingdom / Great Britain -> GB. Returns None if nothing usable.
+    """
+    if raw is None:
+        return None
+    text = str(raw).strip()
+    if not text:
+        return None
+    # If a heading block was passed, prefer a labelled line, else first non-empty line.
+    if "\n" in text:
+        labelled = None
+        for line in text.splitlines():
+            m = re.search(r"Country of residence:\s*(.+)$", line, re.I)
+            if m:
+                labelled = m.group(1).strip()
+                break
+        if labelled:
+            text = labelled
+        else:
+            for line in text.splitlines():
+                line = line.strip()
+                if line and not line.startswith("#"):
+                    text = line
+                    break
+    text = text.strip().strip(".,;:()[]")
+    text = re.sub(r"\s+", " ", text)
+    key = text.upper().replace(".", " ").replace(",", " ")
+    key = re.sub(r"\s+", " ", key).strip()
+    if key in COUNTRY_ALIASES:
+        return COUNTRY_ALIASES[key]
+    key_c = key.replace(" ", "")
+    if key_c in COUNTRY_ALIASES:
+        return COUNTRY_ALIASES[key_c]
+    if re.fullmatch(r"[A-Z]{2}", key):
+        return COUNTRY_ALIASES.get(key, key)
+    # A 2-letter lowercase/mixed code already uppercased above.
+    return None
+
+
+def find_data_home() -> Path | None:
+    candidates = []
+    if DATA_HOME:
+        candidates.append(Path(DATA_HOME))
+    env_data = os.environ.get("FORTRESS_DATA_HOME")
+    if env_data:
+        candidates.append(Path(env_data))
+    env_home = os.environ.get("FORTRESS_HOME")
+    if env_home:
+        candidates.append(Path(env_home) / "data")
+    here = Path(__file__).resolve().parent
+    candidates.extend([
+        here.parent / "data",  # $FORTRESS_HOME/tools/compute_status.py -> ../data
+        here / "data",
+        NOTES / "status-refresh" / "data",
+    ])
+    for c in candidates:
+        try:
+            if (c / "international.json").is_file():
+                return c
+        except OSError:
+            continue
+    return None
+
+
+def load_international() -> dict | None:
+    global _INTERNATIONAL_CACHE
+    if _INTERNATIONAL_CACHE is not None:
+        return _INTERNATIONAL_CACHE or None
+    root = find_data_home()
+    if not root:
+        _INTERNATIONAL_CACHE = {}
+        return None
+    path = root / "international.json"
+    data = load_json(path, None)
+    if not isinstance(data, dict):
+        _INTERNATIONAL_CACHE = {}
+        return None
+    _INTERNATIONAL_CACHE = data
+    return data
+
+
+def country_region(code: str | None) -> str | None:
+    if not code:
+        return None
+    if code in REGION_BY_COUNTRY:
+        return REGION_BY_COUNTRY[code]
+    if code in EU_COUNTRIES:
+        return "eu"
+    return None
+
+
+def _entry_applies(entry: dict, code: str) -> bool:
+    countries = entry.get("countries") or entry.get("country")
+    if countries is None:
+        return True
+    if isinstance(countries, str):
+        countries = [countries]
+    if not isinstance(countries, list):
+        return True
+    want = {str(c).upper() for c in countries}
+    return (code in want) or ("*" in want)
+
+
+def _is_discontinued(entry: dict) -> bool:
+    name = str(entry.get("name") or entry.get("title") or "")
+    note = str(entry.get("note") or "")
+    status = str(entry.get("status") or "").lower()
+    if status in {"skipped", "discontinued", "ended"}:
+        return True
+    if re.search(r"discontinued|no longer in use|\bended\b", name + " " + note, re.I):
+        return True
+    return False
+
+
+def _slim_entry(entry: dict, kind: str, code: str) -> dict | None:
+    if not isinstance(entry, dict):
+        return None
+    if not _entry_applies(entry, code):
+        return None
+    name = entry.get("name") or entry.get("title") or entry.get("what")
+    if not name:
+        return None
+    url = entry.get("url") or entry.get("opt_out_hint") or entry.get("alt")
+    # Official report steps without a URL (e.g. "call your bank") stay out of the board list.
+    if kind == "report" and not url:
+        return None
+    if url is not None:
+        url = str(url)
+    # Official SMS report short codes (UK/NZ 7726) should appear in the board name, not only the URL.
+    if url and re.search(r"(?:sms:|://)?(?:www\.)?7726(?:\.|\b|/|$)", url) and "7726" not in str(name):
+        name = f"{name} (7726)"
+    discontinued = _is_discontinued(entry)
+    verified = entry.get("verified")
+    if verified is False and not discontinued:
+        return None
+    return {
+        "kind": kind,
+        "name": str(name),
+        "url": url,
+        "note": (str(entry.get("note"))[:240] if entry.get("note") else None),
+        "active": not discontinued,
+        "verified": False if verified is False else True if verified is True else None,
+    }
+
+
+def local_rules(ident: dict) -> dict:
+    """Short official registry/regulator list for the owner's country, for the boards."""
+    country = ident.get("country")
+    if not country:
+        return {
+            "coverage": "country_not_set",
+            "country": None,
+            "region": None,
+            "items": [],
+            "summary": "Appears after country of residence is set.",
+        }
+    if is_us(ident):
+        return {
+            "coverage": "us",
+            "country": country,
+            "region": None,
+            "items": [
+                {"kind": "registry", "name": "National Do Not Call Registry", "url": "https://www.donotcall.gov", "active": True},
+                {"kind": "regulator", "name": "FTC ReportFraud", "url": "https://reportfraud.ftc.gov", "active": True},
+                {"kind": "regulator", "name": "FCC consumer complaints", "url": "https://consumercomplaints.fcc.gov", "active": True},
+            ],
+            "summary": "US paths: National Do Not Call Registry (donotcall.gov), FTC ReportFraud, and FCC consumer complaints.",
+        }
+    region = country_region(country)
+    data = load_international()
+    pack = None
+    if data and region:
+        pack = (data.get("regions") or {}).get(region)
+    if not isinstance(pack, dict):
+        return {
+            "coverage": "not_covered_yet",
+            "country": country,
+            "region": region,
+            "items": [],
+            "summary": (
+                f"I do not have a local registry pack for {country} yet. "
+                "Ask in chat and I will research official government paths. I will not use US-only rules."
+            ),
+        }
+    items = []
+    for key, kind in (
+        ("registries", "registry"),
+        ("regulators", "regulator"),
+        ("checker", "checker"),
+        ("loss_recovery", "report"),
+    ):
+        block = pack.get(key)
+        rows = block if isinstance(block, list) else [block] if isinstance(block, dict) else []
+        for entry in rows:
+            slim = _slim_entry(entry, kind, country) if isinstance(entry, dict) else None
+            if slim:
+                items.append(slim)
+    # Compact board: a few official registries, core regulators, then report paths
+    # so a long mailing-preference list cannot hide ICO / Ofcom / Report Fraud.
+    registries = [i for i in items if i.get("active") and i.get("kind") == "registry"]
+    regulators = [i for i in items if i.get("active") and i.get("kind") == "regulator"]
+    reports = [i for i in items if i.get("active") and i.get("kind") == "report" and i.get("url")]
+    checkers = [i for i in items if i.get("active") and i.get("kind") == "checker"]
+    ended = [i for i in items if not i.get("active")]
+    board = registries[:3] + regulators[:4] + reports[:2] + checkers[:1]
+    # Discontinued official lists (e.g. Bloctel) still appear so the board can say they ended.
+    for row in ended:
+        if len(board) >= 10:
+            break
+        if row not in board:
+            board.append(row)
+    board = board[:10]
+    names = [i["name"] for i in board if i.get("active")]
+    if names:
+        summary = f"Official paths for {country}: " + "; ".join(names) + "."
+    else:
+        summary = f"I have a pack for {country} but no live official registry or regulator to show on the board. Ask in chat."
+    if ended:
+        bits = []
+        for i in ended:
+            bit = f"{i['name']} is no longer a live sign-up list"
+            note = (i.get("note") or "").strip()
+            if note:
+                bit += " — " + note[:200]
+            bits.append(bit)
+        summary += " " + "; ".join(bits) + "."
+    return {
+        "coverage": "pack",
+        "country": country,
+        "region": region,
+        "items": board,
+        "summary": summary,
+    }
+
+
+def board_copy(ident: dict, rules: dict) -> dict:
+    """Page-template strings forked on country. Bots should use these, not hardcoded US copy."""
+    generic_impersonator = (
+        'callers pretending to be a government agency or regulator who say your money is at risk '
+        'and tell you to move it to a "safe" account, or who promise to get back money you lost '
+        "if you pay a fee first."
+    )
+    if is_us(ident):
+        return {
+            "how_it_works_letters": (
+                "I draft letters and reports for you (demand letters, stop-contact letters, FTC complaints). "
+                "Nothing is sent or filed until you say yes."
+            ),
+            "be_advised_impersonator": (
+                'callers pretending to be the FTC or "the government" who say your money is at risk and tell you '
+                'to move it to a "safe" account, or who promise to get back money you lost if you pay a fee first.'
+            ),
+            "homepage_evidence": (
+                "Every spam call or text you report gets saved as evidence. When there's enough, I can write a "
+                "letter or report for you, like a complaint to the FTC or a demand letter. Nothing is sent until "
+                "you say yes. Your letters show up in a Letters tab once there's a draft."
+            ),
+            "do_not_sell_check_what": "Unsubscribe recheck, who-sold alias leaks, and Do Not Sell follow-ups",
+            "do_not_sell_setup": "Signup alias watch + Do Not Sell drafts",
+            "catalog_what": "Re-scans the free US catalog so removals stay put",
+            "evidence_offer": "When there's enough for a draft, I'll offer a 7726/FCC or TCPA draft in chat. Nothing sends without your OK.",
+            "local_rules_line": (rules or {}).get("summary"),
+        }
+    regulator = "your local regulator"
+    for item in (rules or {}).get("items") or []:
+        if item.get("kind") == "regulator" and item.get("active"):
+            regulator = item.get("name") or regulator
+            break
+    if not ident.get("country"):
+        letters_bit = "demand letters, stop-contact letters, and complaints to your local regulator"
+        evidence_bit = "a complaint to your local regulator or a demand letter"
+        offer = "When there's enough for a draft, I'll offer a report to your local regulator or a stop-contact letter in chat. Nothing sends without your OK."
+    else:
+        letters_bit = f"demand letters, stop-contact letters, and complaints to {regulator}"
+        evidence_bit = f"a complaint to {regulator} or a demand letter"
+        offer = f"When there's enough for a draft, I'll offer a report to {regulator} or a stop-contact letter in chat. Nothing sends without your OK."
+    return {
+        "how_it_works_letters": (
+            f"I draft letters and reports for you ({letters_bit}). Nothing is sent or filed until you say yes."
+        ),
+        "be_advised_impersonator": generic_impersonator,
+        "homepage_evidence": (
+            "Every spam call or text you report gets saved as evidence. When there's enough, I can write a "
+            f"letter or report for you, like {evidence_bit}. Nothing is sent until you say yes. "
+            "Your letters show up in a Letters tab once there's a draft."
+        ),
+        "do_not_sell_check_what": "Unsubscribe recheck, who-sold alias leaks, and marketing-objection follow-ups",
+        "do_not_sell_setup": "Signup alias watch and marketing-objection drafts",
+        "catalog_what": "Re-scans the free people-search catalog so removals stay put",
+        "evidence_offer": offer,
+        "local_rules_line": (rules or {}).get("summary"),
+    }
+
 
 BUCKET = {
     "submitted": "landed",
@@ -155,7 +516,10 @@ def load_json(path: Path, default=None):
         if not path.exists() or not path.is_file():
             return default
         return json.loads(path.read_text())
-    except (OSError, json.JSONDecodeError, TypeError, ValueError):
+    except json.JSONDecodeError as e:
+        print(f"WARNING: could not parse JSON {path}: {e}", file=sys.stderr)
+        return default
+    except (OSError, TypeError, ValueError):
         return default
 
 
@@ -185,6 +549,39 @@ def public_ticket(text: str | None) -> str | None:
         return None
     m = TICKET_RE.search(str(text))
     return m.group(1) if m else None
+
+
+def public_expiry(text: str | None) -> str | None:
+    """Return a public expiry stamp from log text, or None. Never returns PII."""
+    if not text:
+        return None
+    m = EXPIRES_RE.search(str(text))
+    if not m:
+        return None
+    chunk = m.group(0)
+    if contains_pii(chunk):
+        return None
+    dm = re.search(
+        r"(20\d\d-\d\d-\d\d)(?:[ T](\d{1,2}:\d{2})(?::\d{2})?)?(?:\s*([AP]M))?(?:\s*(PT|MT|UTC))?",
+        chunk,
+        re.I,
+    )
+    if not dm or not dm.group(2):
+        return None
+    date, time, ampm = dm.group(1), dm.group(2), dm.group(3)
+    raw = f"{date} {time}"
+    if ampm:
+        raw += f" {ampm.upper()}"
+    dt = None
+    for fmt in ("%Y-%m-%d %I:%M %p", "%Y-%m-%d %H:%M", "%Y-%m-%d %H:%M:%S"):
+        try:
+            dt = datetime.strptime(raw, fmt).replace(tzinfo=PT)
+            break
+        except ValueError:
+            continue
+    if not dt:
+        return None
+    return fmt_pt(dt)
 
 
 def contains_pii(text: str | None) -> bool:
@@ -246,13 +643,13 @@ def parse_identity(path: Path) -> dict:
         return rest[: nxt.start()] if nxt else rest
 
     country_blob = section("Country") or ""
-    m = re.search(r"Country of residence:\s*([A-Za-z]{2})\b", text, re.I)
+    raw_country = None
+    m = re.search(r"Country of residence:\s*(.+)$", text, re.I | re.M)
     if m:
-        out["country"] = m.group(1).upper()
-    else:
-        m = re.search(r"\b([A-Z]{2})\b", country_blob)
-        if m:
-            out["country"] = m.group(1).upper()
+        raw_country = m.group(1)
+    elif country_blob.strip():
+        raw_country = country_blob
+    out["country"] = normalize_country(raw_country)
 
     state_blob = section("State") or section("State / province / region") or ""
     m = re.search(r"State / province / region:\s*([A-Za-z]{2,})\b", text, re.I)
@@ -295,7 +692,8 @@ def merge_identity() -> dict:
     return {
         "country": country,
         "region": region,
-        "is_us": (country == "US") if country else None,
+        "is_us": (country == "US" or country in US_TERRITORY_CODES) if country else None,
+        "is_us_territory": (country in US_TERRITORY_CODES) if country else False,
         "phone_identity_present": phone.get("exists"),
         "email_identity_present": email.get("exists"),
         "ticks": ticks,
@@ -447,6 +845,9 @@ def optout_recount() -> dict:
         ticket = latest["spy dialer"].get("ticket") or public_ticket(latest["spy dialer"].get("note") or "")
         if ticket:
             spy["ticket"] = str(ticket)
+        expiry = public_expiry(latest["spy dialer"].get("note") or latest["spy dialer"].get("detail") or "")
+        if expiry:
+            spy["expires_at"] = expiry
     if usb:
         raw_note = latest["usphonebook"].get("note") or ""
         usb = {k: v for k, v in usb.items() if k != "note"}
@@ -690,10 +1091,14 @@ def email_evidence() -> dict:
         if not isinstance(r, dict):
             continue
         st = str(r.get("status") or "unknown")
-        report_no = r.get("ftc_report_number") or r.get("report_number") or r.get("reference_id") if st in ("submitted", "filed", "done") and r.get("action") == "regulator" else r.get("ftc_report_number")
+        dest_raw = r.get("destination")
+        dest = dest_raw.strip() if isinstance(dest_raw, str) and dest_raw.strip() else None
+        report_no = r.get("ftc_report_number") or r.get("report_number") or r.get("reference_id")
         filed_at = r.get("submitted_at") or r.get("filed_at")
-        # A regulator receipt with an official report number is filed.
-        if r.get("ftc_report_number") and st in ("submitted", "filed"):
+        # A regulator receipt with an official report number is filed (FTC, ICO, ACMA, etc.).
+        if report_no and st in ("submitted", "filed", "done") and (
+            r.get("action") == "regulator" or r.get("ftc_report_number") or dest
+        ):
             st = "filed"
         rec_status[st] += 1
         row = {
@@ -701,10 +1106,13 @@ def email_evidence() -> dict:
             "action": r.get("action"),
             "status": st,
             "campaign": r.get("campaign"),
-            "destination": r.get("destination") if r.get("destination") in ("FTC ReportFraud", "IC3", "FTC", "FCC") or (isinstance(r.get("destination"), str) and r["destination"].startswith("FTC")) else None,
+            "destination": dest,
         }
-        if r.get("ftc_report_number"):
-            row["ftc_report_number"] = str(r.get("ftc_report_number"))
+        if report_no and st in ("submitted", "filed", "done"):
+            if r.get("ftc_report_number"):
+                row["ftc_report_number"] = str(r.get("ftc_report_number"))
+            else:
+                row["report_number"] = str(report_no)
             row["filed_at"] = fmt_pt(parse_dt(filed_at)) if filed_at else None
         rec_rows.append(row)
     who = load_json(EMAIL_HOME / "who-sold/map.json", {"aliases": [], "incidents": []}) or {"aliases": [], "incidents": []}
@@ -789,7 +1197,26 @@ def last_dated_line(path: Path) -> tuple[str | None, str | None]:
         return None, None
     last = lines[-1]
     m = re.search(r"(20\d\d-\d\d-\d\d)", last)
-    return (m.group(1) if m else None), None  # do not return raw line (may contain PII)
+    if not m:
+        return None, None
+    date = m.group(1)
+    # Optional clock on the same line, e.g. "2026-11-28 about 8:45 PM PT".
+    # Return only a date or date-time stamp, never the rest of the line (may contain PII).
+    tm = re.search(
+        r"^[ T]?(?:about\s+)?(\d{1,2}):(\d{2})(?::(\d{2}))?\s*(AM|PM)?(?:\s*(PT|MT|PST|PDT|MST|MDT))?",
+        last[m.end():],
+        re.I,
+    )
+    if not tm:
+        return date, None
+    hour, minute, sec, ap = int(tm.group(1)), tm.group(2), tm.group(3) or "00", tm.group(4)
+    if ap:
+        apu = ap.upper()
+        if apu == "PM" and hour != 12:
+            hour += 12
+        elif apu == "AM" and hour == 12:
+            hour = 0
+    return f"{date}T{hour:02d}:{minute}:{sec}", None
 
 
 def checks(now: datetime, ident: dict) -> dict:
@@ -811,20 +1238,22 @@ def checks(now: datetime, ident: dict) -> dict:
 
     xdm_date, _ = last_dated_line(PHONE_HOME / "x-dm-evidence-log.txt")
 
-    catalog_what = (
-        "Re-scans the free US catalog so removals stay put"
-        if is_us(ident)
-        else "Re-scans the free people-search catalog so removals stay put"
-    )
+    rules = local_rules(ident)
+    copy = board_copy(ident, rules)
+    catalog_what = copy["catalog_what"]
 
     def last_label(raw) -> str | None:
         if not raw:
             return None
+        if isinstance(raw, str):
+            s = raw.strip()
+            # A date with no clock must not be formatted as 12:00 AM.
+            if re.fullmatch(r"20\d\d-\d\d-\d\d", s):
+                dtonly = datetime.strptime(s, "%Y-%m-%d")
+                return f"{dtonly.strftime('%b %-d, %Y')} (date only)"
         dt = parse_dt(raw if isinstance(raw, str) else None)
         if dt:
             return fmt_pt(dt)
-        if isinstance(raw, str) and re.match(r"20\d\d-\d\d-\d\d", raw):
-            return f"{raw} (date only in the local log)"
         return None
 
     def next_or_none(dt: datetime | None) -> str | None:
@@ -903,7 +1332,18 @@ def checks(now: datetime, ident: dict) -> dict:
         elif m:
             phone_checks[3]["last"] = f"{m.group(1)}-{m.group(2)} (report on disk; exact clock time not in the file name)"
             phone_checks[3]["state"] = "ok"
-        phone_checks[3]["next"] = "next monthly run (exact clock time not in a routine file)"
+        if m:
+            year, month = int(m.group(1)), int(m.group(2))
+            if month == 12:
+                year, month = year + 1, 1
+            else:
+                month += 1
+            next_month = datetime(year, month, 1, tzinfo=PT)
+            phone_checks[3]["next"] = (
+                f"{next_month.strftime('%b %-d, %Y')} (monthly; exact clock time not in a routine file)"
+            )
+        else:
+            phone_checks[3]["next"] = "next monthly run (exact clock time not in a routine file)"
     else:
         phone_checks[3]["last"] = None
         phone_checks[3]["state"] = "unknown"
@@ -928,7 +1368,7 @@ def checks(now: datetime, ident: dict) -> dict:
             "lane": "Email",
             "state": "unknown",
             "label": "Scheduled",
-            "what": "Unsubscribe recheck, who-sold alias leaks, and Do Not Sell follow-ups",
+            "what": copy["do_not_sell_check_what"],
             "last": None,
             "next": fmt_pt(_next_weekday(now, 0, 9, 0, PT)),
             "last_source": None,
@@ -944,9 +1384,9 @@ def checks(now: datetime, ident: dict) -> dict:
             "last_source": "inbox-scan/scan-log.json",
         },
     ]
-    # Status column copy: confirmed last run stays "Scheduled"; unknown stays scheduled but is labeled unverified.
+    # Status column copy: confirmed last run stays "Scheduled"; unknown stays scheduled but is labeled Unverified.
     for row in phone_checks + email_checks:
-        row["label"] = "Scheduled" if row.get("state") == "ok" else "Scheduled (unverified)"
+        row["label"] = "Scheduled" if row.get("state") == "ok" else "Unverified"
     omitted = [
         {"name": "Fortress update check", "why": "Stays on Spam Fortress"},
         {"name": "Marketplace scout", "why": "Stays on Spam Fortress"},
@@ -994,7 +1434,7 @@ def setup(email: dict, ident: dict, opt: dict, phone: dict) -> dict:
         {"text": "First email checked", "done": has_verdicts, "meta": f"{email.get('verdicts') or 0} verdicts in the evidence index" if has_verdicts else "No verdicts yet"},
         {"text": "Forward-to-bot auto verdict", "done": has_verdicts, "meta": "On, from the evidence index" if has_verdicts else "No forwards logged yet"},
         {"text": "Link confirm + enforced unsub recheck", "done": has_unsub or has_verdicts, "meta": "Unsub receipts or verdicts are on file" if (has_unsub or has_verdicts) else "Not started"},
-        {"text": "Signup alias watch + Do Not Sell drafts", "done": alias_watch_done, "meta": "Aliases are logged" if alias_watch_done else "No aliases logged yet"},
+        {"text": board_copy(ident, local_rules(ident))["do_not_sell_setup"], "done": alias_watch_done, "meta": "Aliases are logged" if alias_watch_done else "No aliases logged yet"},
         {"text": "Apple Mail tighten", "done": apple_mail_done, "meta": "Skip-friendly. Not confirmed in place"},
         {"text": "Protected senders (banks / family)", "done": (email.get("protected_senders") or 0) > 0, "meta": "Safelist has entries" if (email.get("protected_senders") or 0) > 0 else "Safelist is still empty"},
         {"text": "Public share includes email lane", "done": public_share, "meta": "Boards are still private"},
@@ -1022,7 +1462,7 @@ def setup(email: dict, ident: dict, opt: dict, phone: dict) -> dict:
             "meta": "On file" if freeze_tick else "Coach when you want it",
         }
     elif ident.get("is_us") is False:
-        freeze_item = {"text": "Credit freeze at 3 US bureaus", "done": False, "meta": "US-only; not applicable for this country of residence", "not_applicable": True}
+        freeze_item = {"text": "Credit freeze", "done": False, "meta": "US-only; not applicable for this country of residence", "not_applicable": True}
     else:
         freeze_item = {"text": "Credit freeze", "done": False, "meta": "Appears after country of residence is set"}
     safe_word = ticks.get("safe_word")
@@ -1054,12 +1494,14 @@ def spy_next_step(opt: dict, ident: dict) -> dict:
             region_bit = " Use the country and region on file, not a different one."
         else:
             region_bit = " Use your real country and region of residence, not a different one."
+        expiry = spy.get("expires_at")
+        expiry_bit = f" (about {expiry})" if expiry else ""
         return {
             "needs_you": True,
             "lead": "Next: finish the Spy Dialer form",
             "body": (
                 f"Step 1 is in.{ticket_bit} Open the link they emailed to the Fortress spam inbox "
-                f"and finish the form. The link is time-limited.{region_bit} "
+                f"and finish the form. The link is time-limited{expiry_bit}.{region_bit} "
                 "Say spy dialer in chat if you want a walkthrough. Nothing is submitted from this Page."
             ),
         }
@@ -1137,8 +1579,10 @@ def protection(ident: dict, email: dict) -> dict:
         }
     elif ticks.get("credit_freeze") is True:
         freeze = {"id": "credit_freeze", "label": "Credit freeze", "status": "done", "detail": "Ticked in the identity checklist."}
-    else:
+    elif is_us(ident):
         freeze = {"id": "credit_freeze", "label": "Credit freeze", "status": "not_started", "detail": "Not started. Say credit freeze in chat to plan the three free US bureau freezes."}
+    else:
+        freeze = {"id": "credit_freeze", "label": "Credit freeze", "status": "not_started", "detail": "Not started. Say credit freeze in chat after country of residence is set."}
 
     title_file = load_json(PHONE_HOME / "title-alert.json", None) or load_json(EMAIL_HOME / "title-alert.json", None) or {}
     if ident.get("is_us") is False:
@@ -1148,6 +1592,8 @@ def protection(ident: dict, email: dict) -> dict:
             "status": "not_applicable",
             "detail": "US county recording alerts are not the path for this country of residence. Local land-registry options can be coached in chat.",
         }
+        # Do not append local_rules.summary here: that block already ships on the board
+        # as local_rules, and it may include official published helplines.
     elif title_file.get("signed_up") is True:
         title = {"id": "title_alert", "label": "Home title / recording alert", "status": "signed_up", "detail": "A county recording alert is on file as signed up."}
     elif title_file.get("status") == "no_official_signup_found":
@@ -1164,12 +1610,19 @@ def protection(ident: dict, email: dict) -> dict:
         }
     elif ticks.get("title_alert") is True:
         title = {"id": "title_alert", "label": "Home title / recording alert", "status": "signed_up", "detail": "Ticked in the identity checklist."}
-    else:
+    elif is_us(ident):
         title = {
             "id": "title_alert",
             "label": "Home title / recording alert",
             "status": "not_started",
             "detail": "Not started. I can look up whether your county recorder offers a free recording alert. An alert only notifies after a filing; it does not block one.",
+        }
+    else:
+        title = {
+            "id": "title_alert",
+            "label": "Home title / recording alert",
+            "status": "not_started",
+            "detail": "Appears after country of residence is set.",
         }
 
     breach = load_json(EMAIL_HOME / "breach-watch.json", {}) or {}
@@ -1189,6 +1642,24 @@ def protection(ident: dict, email: dict) -> dict:
 
     settlements = load_json(PHONE_HOME / "settlements.json", {}) or load_json(EMAIL_HOME / "settlements.json", {}) or {}
     items = settlements.get("items") if isinstance(settlements, dict) else settlements if isinstance(settlements, list) else []
+    def _settlement_is_us(it: dict) -> bool:
+        j = str(it.get("jurisdiction") or it.get("country") or it.get("region") or "").upper().strip()
+        if j in {"US", "USA", "UNITED STATES"} or j.startswith("US-") or j.startswith("US "):
+            return True
+        name = str(it.get("name") or it.get("title") or "")
+        if re.search(r"\bTCPA\b", name):
+            return True
+        # The bundled public list is US-oriented; missing jurisdiction counts as US.
+        return not j
+    dropped_us = []
+    if not is_us(ident):
+        kept, dropped_us = [], []
+        for it in items or []:
+            if isinstance(it, dict) and _settlement_is_us(it):
+                dropped_us.append(it)
+            elif isinstance(it, dict):
+                kept.append(it)
+        items = kept
     open_items = []
     for it in items or []:
         if not isinstance(it, dict):
@@ -1222,7 +1693,10 @@ def protection(ident: dict, email: dict) -> dict:
             open_items.append(it)
     last_checked = settlements.get("updated") or settlements.get("last_research") if isinstance(settlements, dict) else None
     if not items:
-        sett = {"id": "settlements", "label": "Open settlements", "status": "none_on_file", "detail": "No settlement list is on file yet."}
+        if dropped_us and not is_us(ident):
+            sett = {"id": "settlements", "label": "Open settlements", "status": "none_on_file", "detail": "US settlements are not the path for this country of residence. No local list is on file yet."}
+        else:
+            sett = {"id": "settlements", "label": "Open settlements", "status": "none_on_file", "detail": "No settlement list is on file yet."}
     elif not open_items:
         detail = "None open."
         if last_checked:
@@ -1258,6 +1732,8 @@ def build(now: datetime | None = None) -> dict:
     letters_data = letters()
     prot = protection(ident, email)
     spy = spy_next_step(opt, ident)
+    rules = local_rules(ident)
+    copy = board_copy(ident, rules)
     unverified = []
     if not any(c.get("last") for c in chk["phone"] if c["name"] == "Harden path label recheck"):
         unverified.append("Harden path label recheck: no last-run file found.")
@@ -1301,7 +1777,10 @@ def build(now: datetime | None = None) -> dict:
             "country": ident.get("country"),
             "region": ident.get("region"),
             "is_us": ident.get("is_us"),
+            "is_us_territory": ident.get("is_us_territory"),
         },
+        "local_rules": rules,
+        "copy": copy,
         "urls": page_urls(),
         "kpis": kpis,
         "optouts": opt,
@@ -1320,6 +1799,10 @@ def build(now: datetime | None = None) -> dict:
 
 def pii_scan(obj, path="$") -> list[str]:
     hits = []
+    # Official pack rows (registry, regulator, published helplines and complaint inboxes)
+    # are not owner PII. The boards are supposed to show them.
+    if path == "$.local_rules" or path.startswith("$.local_rules.") or path == "$.copy.local_rules_line":
+        return []
     if isinstance(obj, dict):
         for k, v in obj.items():
             hits += pii_scan(v, f"{path}.{k}")
@@ -1333,16 +1816,19 @@ def pii_scan(obj, path="$") -> list[str]:
 
 
 def main():
-    global PHONE_HOME, EMAIL_HOME, NOTES
+    global PHONE_HOME, EMAIL_HOME, NOTES, DATA_HOME, _INTERNATIONAL_CACHE
     ap = argparse.ArgumentParser(description="Recompute Fortress status from local logs.")
     ap.add_argument("--phone-home", default=os.environ.get("FORTRESS_PHONE_HOME", str(DEFAULT_PHONE)))
     ap.add_argument("--email-home", default=os.environ.get("FORTRESS_EMAIL_HOME", str(DEFAULT_EMAIL)))
     ap.add_argument("--notes", default=os.environ.get("FORTRESS_NOTES", str(DEFAULT_NOTES)))
+    ap.add_argument("--data-home", default=os.environ.get("FORTRESS_DATA_HOME") or "")
     ap.add_argument("--out", default=str(Path(__file__).resolve().parent / "status.json"))
     args = ap.parse_args()
     PHONE_HOME = Path(args.phone_home)
     EMAIL_HOME = Path(args.email_home)
     NOTES = Path(args.notes)
+    DATA_HOME = Path(args.data_home) if args.data_home else None
+    _INTERNATIONAL_CACHE = None
 
     data = build()
     out = Path(args.out)
