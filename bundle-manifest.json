@@ -1,6 +1,6 @@
 {
  "format": "fortress-bundle/1",
- "version": "1.2.14",
+ "version": "1.2.15",
  "sources": {
   "email_candidate_sha256": "dc3614e5253111c7efe3fa6e46cd2570d59cfc6612ab8d53f771f5bf64064dd7",
   "lane_map_sha256": "771f804dc681f27ea405f85b2fc1d5c4d1c819fbff41244e7d26049d04925aab",
@@ -92,20 +92,20 @@
    "sha256": "5937de04cf05b214f7373f3c1a629234808c190f10e16da8987d4a764dfabeb1"
   },
   "assets/data/whats-new.md": {
-   "bytes": 22434,
-   "sha256": "008e7d9f408ae38ae00ae529bb653327a1706681af86ed0af99a7ec80b0cf50a"
+   "bytes": 23535,
+   "sha256": "261d834a9f872b6fd83ee71d9d0d76c2a897dd427ececfee96c86656b2fdc584"
   },
   "assets/lane/email/data/whats-new.md": {
-   "bytes": 22450,
-   "sha256": "6bd980c5fc1342df3a20d40471e00da660ebabb3245229931f36c1dadee411a0"
+   "bytes": 23551,
+   "sha256": "98471452d50a5299060b2e616f20a70c6d024d1311eb2a0752e5a6223765d232"
   },
   "assets/lane/phone/data/whats-new.md": {
-   "bytes": 22434,
-   "sha256": "008e7d9f408ae38ae00ae529bb653327a1706681af86ed0af99a7ec80b0cf50a"
+   "bytes": 23535,
+   "sha256": "261d834a9f872b6fd83ee71d9d0d76c2a897dd427ececfee96c86656b2fdc584"
   },
   "assets/manifest.json": {
    "bytes": 3687,
-   "sha256": "b2af0b2fa58a7fd7be8b2b827f9a87ba9139041902d37f6eed9d942e246d42e3"
+   "sha256": "d4706a34c21e92eba8548b4f50bbe5919d6de29619c718e744ed14c6be2a218a"
   },
   "assets/tools/caregiver_state.py": {
    "bytes": 80497,
@@ -201,7 +201,7 @@
   },
   "playbooks/INDEX.md": {
    "bytes": 24077,
-   "sha256": "83e1c892e052c62ce6d55328ce1b18bbbbdb50fc028ae36bc80435b64ce05f89"
+   "sha256": "fcbedc88a6eeae3823f4ec5540b394c8762b16bb3af91030ee9370f0cf41da44"
   },
   "playbooks/abused-legit-brand-pack.md": {
    "bytes": 5490,
@@ -240,8 +240,8 @@
    "sha256": "70b7b7400209416bcab933af21eaf07ecba3b71b6f6822db49b2ba37820c6bb6"
   },
   "playbooks/carrier-and-ai-call-screening.md": {
-   "bytes": 3434,
-   "sha256": "3b10d5d7252516b8f96adddecd3d18713c2d3a7c214594deb7e89cc4ef834107"
+   "bytes": 4788,
+   "sha256": "3b89e4d3133ae09ea7857f619964255827074477df95cf93942d785ca8a55b6e"
   },
   "playbooks/certified-mail-demand-prep.md": {
    "bytes": 1628,
@@ -256,8 +256,8 @@
    "sha256": "10926cffd9217341f5fb4a64074c0e1bfe6077c9bc095c0410c38b472b2f7e4c"
   },
   "playbooks/data-broker-opt-outs.md": {
-   "bytes": 16560,
-   "sha256": "35d46619f13aaedad2347aeea49f64f4591a7c8917c61d4d66d0ff4e5c66c1f0"
+   "bytes": 16995,
+   "sha256": "bbb7630784d46044f0533f3c3ac839b8eed84db3c3154333e7721a0342a3a650"
   },
   "playbooks/dnc-registry-check.md": {
    "bytes": 1179,
@@ -272,8 +272,8 @@
    "sha256": "178418c9f8a1e6eb1df0f86e2afdfef0bd9b1466bce059cf9ff0a804886e42ed"
   },
   "playbooks/elder-gift-card-crypto-pack.md": {
-   "bytes": 6528,
-   "sha256": "40d820d57e522b13dd6ac9b39d82c8b32857e1ededa9a605110590c070a39186"
+   "bytes": 6776,
+   "sha256": "de3324e6196c104acd05707820aac38e0a257b9ee65f1615136362e873dfaf27"
   },
   "playbooks/email-evidence-log.md": {
    "bytes": 4176,
@@ -341,7 +341,7 @@
   },
   "playbooks/index.json": {
    "bytes": 31429,
-   "sha256": "50912022d29ff54b2c704af461f71fad713bbb3c1736d07359548426397a64bd"
+   "sha256": "968d2757e07f9d5def020694293d713d3fc5eaf0eb890be246557d2d910db4d1"
   },
   "playbooks/international-privacy-packs.md": {
    "bytes": 16323,
@@ -368,8 +368,8 @@
    "sha256": "48dd978630927b079a136e05dea5ef84d04704ba30e9f6cdba1570c90389da7d"
   },
   "playbooks/newsletter-rollups.md": {
-   "bytes": 3634,
-   "sha256": "421712226140d8bc2756b3df7075789c18cf2e844dc4c546f4e30bfb95ad4fb2"
+   "bytes": 3894,
+   "sha256": "ea1a7e57169e254429baa3badebbabb3c0ba92217c0ecc379ba4b6dc7126f417"
   },
   "playbooks/opt-in-inbox-label-scan.md": {
    "bytes": 14496,
@@ -384,8 +384,8 @@
    "sha256": "fde93e9d21371bcfc2fdf995920a9f2070b30848ed02bab1a6bfef6420802704"
   },
   "playbooks/phish-takedown-drafts.md": {
-   "bytes": 1504,
-   "sha256": "57b145c6e6bc72bca3810b189796616600ea69f8a679a7f0363e3d5d7c5623ce"
+   "bytes": 2141,
+   "sha256": "c38bd0b495ad34c9ea342250b63b93c7273fafcdd7fd21bcc0a4e5eb7c19e42e"
   },
   "playbooks/phone-getting-started.md": {
    "bytes": 10290,
@@ -400,8 +400,8 @@
    "sha256": "ec941aa9ec049f46f35f5e78d9b0496297283e711506bbe858e3c40452151bcf"
   },
   "playbooks/privacy-os-watcher.md": {
-   "bytes": 8300,
-   "sha256": "f701636d1bdac9bc8f7eebf30e06e93ba6334e726d5ebb91e1ba6abc4e694931"
+   "bytes": 9225,
+   "sha256": "3f5e741a2b19b4b9e79fdddd812345b97eabc605e6c86bae477e7241f3b3a1f8"
   },
   "playbooks/protected-senders.md": {
    "bytes": 5202,
