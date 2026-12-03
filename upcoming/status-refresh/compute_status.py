@@ -29,7 +29,7 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 PT = ZoneInfo("America/Los_Angeles")
-MT = ZoneInfo("America/Boise")
+MT = ZoneInfo("America/Denver")  # generic Mountain Time; not an owner city
 
 DEFAULT_PHONE = Path("/workspace/phone-spam-fortress")
 DEFAULT_EMAIL = Path("/workspace/email-spam-fortress")
@@ -428,7 +428,6 @@ BUCKET = {
 NAME_ALIASES = {
     "spydialer": "spy dialer",
     "usphonebook": "usphonebook",
-    "beenverified (father)": "beenverified (father)",
     "peoplefinders (user)": "peoplefinders",
     "infotracer / searchquarry": "infotracer",
     "l2 / voter-file adjacent brokers (verify current free privacy pages)": "l2",
@@ -704,6 +703,56 @@ def is_us(ident: dict) -> bool:
     return ident.get("is_us") is True
 
 
+
+LEAVE_ALONE_NOTE = "Left alone (owner choice)."
+
+
+def load_leave_alone() -> set[str]:
+    """Owner-defined site names to leave alone.
+
+    Read from $FORTRESS_HOME/private/leave-alone.json and the same path under
+    --phone-home / --email-home. Not shipped. Missing, empty, or unreadable
+    files yield an empty set; the script still runs.
+    Accepted shapes: {"sites": ["name", ...]} or a bare list of strings.
+    Names are matched with norm_name (case-insensitive).
+    """
+    paths: list[Path] = []
+    env = os.environ.get("FORTRESS_HOME")
+    if env:
+        paths.append(Path(env) / "private" / "leave-alone.json")
+    for home in (PHONE_HOME, EMAIL_HOME):
+        if home:
+            paths.append(Path(home) / "private" / "leave-alone.json")
+            paths.append(Path(home) / "leave-alone.json")
+    seen: set[Path] = set()
+    names: list[str] = []
+    for path in paths:
+        try:
+            key = path.resolve()
+        except OSError:
+            key = path
+        if key in seen:
+            continue
+        seen.add(key)
+        if not path.is_file():
+            continue
+        data = load_json(path, None)
+        if data is None:
+            continue
+        raw = data if isinstance(data, list) else (data.get("sites") or data.get("leave_alone") or [] if isinstance(data, dict) else None)
+        if not isinstance(raw, list):
+            print(f"WARNING: leave-alone list in {path} is not a list; ignoring", file=sys.stderr)
+            continue
+        for item in raw:
+            if isinstance(item, str) and item.strip():
+                names.append(item.strip())
+            elif isinstance(item, dict):
+                s = item.get("site") or item.get("name") or item.get("key")
+                if isinstance(s, str) and s.strip():
+                    names.append(s.strip())
+    return {norm_name(n) for n in names if norm_name(n)}
+
+
 def optout_recount() -> dict:
     sites = load_json(PHONE_HOME / "sites.json", {"catalog": []}) or {"catalog": []}
     log = load_json(PHONE_HOME / "optout-log.json", {"batches": [], "entries": []}) or {"batches": [], "entries": []}
@@ -765,7 +814,8 @@ def optout_recount() -> dict:
         for k in peopleconnect_keys:
             if k != keep:
                 latest.pop(k, None)
-    bv_user = [k for k in latest if k.startswith("beenverified") and "(father)" not in k]
+    leave_alone = load_leave_alone()
+    bv_user = [k for k in latest if k.startswith("beenverified") and k not in leave_alone]
     if len(bv_user) > 1:
         keep = sorted(bv_user, key=lambda k: len(latest[k].get("name") or ""), reverse=True)[0]
         for k in bv_user:
@@ -782,10 +832,13 @@ def optout_recount() -> dict:
         for k in list(latest):
             if k in covered or k.startswith("intelius"):
                 latest.pop(k, None)
-    if "beenverified (father)" in latest:
-        rec = latest["beenverified (father)"]
-        rec["status"] = "skipped"
-        rec["note"] = "Left alone (father-only listing)."
+    left_alone_applied = 0
+    for k in list(latest):
+        if k in leave_alone:
+            rec = latest[k]
+            rec["status"] = "skipped"
+            rec["note"] = LEAVE_ALONE_NOTE
+            left_alone_applied += 1
 
     BUCKET["diy"] = "diy"
 
@@ -860,11 +913,12 @@ def optout_recount() -> dict:
         "Pending catalog rows were never attempted and are not in the pie.",
         "Latest timestamp per site wins (catalog, then batches, then entries).",
         "PeopleConnect counted once; Intelius is covered by that suppression and is not a separate needs-you.",
-        "BeenVerified father-only listing is skipped (left alone), not needs-you.",
         "The Cloudflare batch summary row is not counted; the named sites already are.",
         "Stale needs_email_confirm / captcha rows without a later update are listed as needs_you_unverified and do not raise the Needs you KPI.",
         "Catalog diy is a DIY bucket, not the amber Needs you KPI.",
     ]
+    if left_alone_applied:
+        notes.append("Owner-tagged leave-alone listings are skipped (left alone), not needs-you.")
     # Only mention facts that are actually in this run's data.
     if usb and usb.get("status") in ("rejected", "rejected_state_law"):
         notes.append("USPhoneBook latest status is a state-law denial.")
@@ -1305,7 +1359,7 @@ def checks(now: datetime, ident: dict) -> dict:
             "state": "unknown",
             "label": "Scheduled",
             "what": catalog_what,
-            "last": "Nov 1, 2026, 9:05 AM PT" if (PHONE_HOME / "reports/monthly-recheck-2026-11.md").exists() else last_label(None),
+            "last": last_label(None),
             "next": "Dec 1, 2026 (monthly; exact clock time not in a routine file)",
             "last_source": "reports/monthly-recheck-*.md",
         },
@@ -1320,16 +1374,13 @@ def checks(now: datetime, ident: dict) -> dict:
             "last_source": "sites.json",
         },
     ]
-    # Fix monthly last: don't hardcode Nov 1 if we can parse the file date, but hardcoded is this-owner. Better parse filename/month.
+    # Monthly last-run comes from the latest monthly-recheck-YYYY-MM.md filename, not a hardcoded date.
     recs = list((PHONE_HOME / "reports").glob("monthly-recheck-*.md")) if (PHONE_HOME / "reports").exists() else []
     if recs:
         recs = sorted(recs)
         latest_report = recs[-1]
         m = re.search(r"(20\d\d)-(\d\d)", latest_report.name)
-        if m and (PHONE_HOME / "reports/monthly-recheck-2026-11.md").exists():
-            phone_checks[3]["last"] = "Nov 1, 2026, 9:05 AM PT"
-            phone_checks[3]["state"] = "ok"
-        elif m:
+        if m:
             phone_checks[3]["last"] = f"{m.group(1)}-{m.group(2)} (report on disk; exact clock time not in the file name)"
             phone_checks[3]["state"] = "ok"
         if m:

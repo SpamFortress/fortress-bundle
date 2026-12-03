@@ -68,8 +68,8 @@
    "sha256": "4cb605262a4cdeb64712108fe40c1fb2b13f3770bb7c90ea56bce2bed31b2272"
   },
   "assets/data/page-templates.md": {
-   "bytes": 7575,
-   "sha256": "03b5af738f5201240bad0496b1c4bb29f9e0a6aacd6ff0b3fe523428659984a3"
+   "bytes": 7580,
+   "sha256": "a019f314799b50f18cd84af8f72a4f2f3070361020fdaab5d831502bd000fb8d"
   },
   "assets/data/page-urls.template.json": {
    "bytes": 62,
@@ -84,36 +84,36 @@
    "sha256": "07d8dc0ec892bf757d0294a9b7171e68077b3dd1e40512cf12c8b4166e89f50d"
   },
   "assets/data/status-refresh.md": {
-   "bytes": 6724,
-   "sha256": "9dd87dc1cd0df95769cbf77eda90d77b25780c0c014d077c1e7e3a76bf56f4e3"
+   "bytes": 7084,
+   "sha256": "64b7fa933005911504793d2db468ee17644cc334a2fd388d50ae0a9dcb024eef"
   },
   "assets/data/us-states.json": {
    "bytes": 62010,
    "sha256": "5937de04cf05b214f7373f3c1a629234808c190f10e16da8987d4a764dfabeb1"
   },
   "assets/data/whats-new.md": {
-   "bytes": 23535,
-   "sha256": "261d834a9f872b6fd83ee71d9d0d76c2a897dd427ececfee96c86656b2fdc584"
+   "bytes": 23744,
+   "sha256": "e183da0eb4e24cf83571a69049a5089c0e9407a1a59040ec3383e384b14d21be"
   },
   "assets/lane/email/data/whats-new.md": {
-   "bytes": 23551,
-   "sha256": "98471452d50a5299060b2e616f20a70c6d024d1311eb2a0752e5a6223765d232"
+   "bytes": 23760,
+   "sha256": "c21986e9ce19be9d6be09bed580013f40f9398c2a0b6a63c829ba6a29acb2431"
   },
   "assets/lane/phone/data/whats-new.md": {
-   "bytes": 23535,
-   "sha256": "261d834a9f872b6fd83ee71d9d0d76c2a897dd427ececfee96c86656b2fdc584"
+   "bytes": 23744,
+   "sha256": "e183da0eb4e24cf83571a69049a5089c0e9407a1a59040ec3383e384b14d21be"
   },
   "assets/manifest.json": {
    "bytes": 3687,
-   "sha256": "d4706a34c21e92eba8548b4f50bbe5919d6de29619c718e744ed14c6be2a218a"
+   "sha256": "647b4afd994d6274ab907a68982e12c450fb27f823c88d7131bdac7b4dd26f75"
   },
   "assets/tools/caregiver_state.py": {
    "bytes": 80497,
    "sha256": "4475095507a45c9ec371db9e6915176082bac4e798a3fb1a72576c94361fe778"
   },
   "assets/tools/compute_status.py": {
-   "bytes": 79146,
-   "sha256": "dd128ac0ff1be27f9b834df6b8f3528a3b56ce5ce24e3213c79f9e8820f0ca19"
+   "bytes": 80830,
+   "sha256": "fbeb17a2eb82c4d47e059421f7cd9237686105e1a13fe04b6ae75daf222b4789"
   },
   "assets/tools/deadline-clocks.py": {
    "bytes": 32840,

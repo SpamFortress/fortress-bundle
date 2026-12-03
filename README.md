@@ -1,9 +1,9 @@
 Verified tool and data bundle for the Phone Fortress and Email Fortress bots.
 
-The 1.2.15 tools package is `fortress-bundle-1.2.15.tar` on the `v1.2.15` tag (after the owner tags it). It is the 1.2.14 bundle plus an Android December 2026 update section, an Android 17 coaching line in the gift-card pack, a terms-change deadline check, an optional follow-up check after an approved site report, a per-site confirmation-inbox tag and plain "did it work" counts for people-search opt-outs, and a show-the-list-then-wait rule before newsletter unsubscribes. Before installing anything, the bots check its SHA-256 fingerprint:
+The 1.2.15 tools package is `fortress-bundle-1.2.15.tar` on the `v1.2.15` tag (after the owner tags it). It is the 1.2.14 bundle plus an Android December 2026 update section, an Android 17 coaching line in the gift-card pack, a terms-change deadline check, an optional follow-up check after an approved site report, a per-site confirmation-inbox tag and plain "did it work" counts for people-search opt-outs, a show-the-list-then-wait rule before newsletter unsubscribes, and a generic owner-defined leave-alone tag for people-search listings (the shared pack does not ship family labels or an owner's private list). Before installing anything, the bots check its SHA-256 fingerprint:
 
 ```
-32a611c1ffdaeac2fc9fc044b9950a8435e826d9d6d57dbbe37d3192ad05b58b  fortress-bundle-1.2.15.tar
+21b84f4ad0022d7ee5d8ada6b272c705e9aaeaf41ab70a82a9200981f4b5995a  fortress-bundle-1.2.15.tar
 ```
 
 The 1.2.14 package remains on the `v1.2.14` tag, unchanged:
