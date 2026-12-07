@@ -4,7 +4,7 @@ description: Pinned bundle loader and install steps.
 ---
 This bot keeps its own private instance folder under $FORTRESS_HOME. Helpers, data, and full skill texts live in the pinned bundle and are installed only after the fingerprint matches.
 
-Version: the installed bundle is the source of truth. Read `version` from `$FORTRESS_HOME/bundle-manifest.json`. The pin below (1.2.16) is only for a fresh install; if the installed bundle is the same or newer, keep it: never reinstall or downgrade over it. Updates arrive only through phone-fortress-update-check.
+Version: the installed bundle is the source of truth. Read `version` from `$FORTRESS_HOME/bundle-manifest.json`. The pin below (1.2.17) is only for a fresh install; if the installed bundle is the same or newer, keep it: never reinstall or downgrade over it. Updates arrive only through phone-fortress-update-check.
 
 Install steps (ask first):
 - Write the installer from the fenced block below.
@@ -21,14 +21,14 @@ Older skill names inside bundle texts mean this bot's own skills: `fortress-tool
 
 Schemas, rules, and helper reference: `$FORTRESS_HOME/originals/fortress-tools.skeleton.md` (ignore its old One-time setup section).
 
-````asset path=installer/fortress_fetch_bundle.py sha256=06106a602144ee14f5af60a127ea945749ba11e482cd5a8e58740829c2f1265e
+````asset path=installer/fortress_fetch_bundle.py sha256=ea26584e2a0a4f21b633556e02f2636995af29ecbdc88d7e02fab4ef1fb7db90
 #!/usr/bin/env python3
 import hashlib,json,os,sys,tarfile,tempfile,subprocess,io
 from pathlib import Path
 import urllib.request as ur
 from urllib.parse import urlsplit
-PINNED_URL="https://raw.githubusercontent.com/SpamFortress/fortress-bundle/refs/tags/v1.2.16/fortress-bundle-1.2.16.tar"
-PINNED_SHA256="dc6b3a8693f7cb4c23c6e11fb96fd410e3369d1a95d59acd90885424bda90a0d"
+PINNED_URL="https://raw.githubusercontent.com/SpamFortress/fortress-bundle/refs/tags/v1.2.17/fortress-bundle-1.2.17.tar"
+PINNED_SHA256="47d7caf7263b0b65f7866870b8159344fc22a87431a7da0c36eab8514269449d"
 MAX_BYTES=8388608
 def _ok(u):
  p=urlsplit(u);return isinstance(u,str)and u.startswith("https://")and p.hostname and"@"not in p.netloc and not any(c.isspace()for c in u)

@@ -1,6 +1,6 @@
 {
  "format": "fortress-bundle/1",
- "version": "1.2.16",
+ "version": "1.2.17",
  "sources": {
   "email_candidate_sha256": "dc3614e5253111c7efe3fa6e46cd2570d59cfc6612ab8d53f771f5bf64064dd7",
   "lane_map_sha256": "771f804dc681f27ea405f85b2fc1d5c4d1c819fbff41244e7d26049d04925aab",
@@ -92,20 +92,20 @@
    "sha256": "5937de04cf05b214f7373f3c1a629234808c190f10e16da8987d4a764dfabeb1"
   },
   "assets/data/whats-new.md": {
-   "bytes": 24262,
-   "sha256": "4257b8126fd62e618d2ea24683f16e0ef1b06c339ee2fce725ab37eebafbaff7"
+   "bytes": 25040,
+   "sha256": "ff0873333f429b039d543b5d890c811c246d4fd581cde73bf7acd2f04737caa4"
   },
   "assets/lane/email/data/whats-new.md": {
-   "bytes": 24278,
-   "sha256": "20a32b7fe4b55e8060c1b5cf952437af11e95ca36baa970b018648977194e989"
+   "bytes": 25056,
+   "sha256": "e5c529d037f09b7fb43500513c68c5eb7c7c2726558b78d480e730bb64be3402"
   },
   "assets/lane/phone/data/whats-new.md": {
-   "bytes": 24262,
-   "sha256": "4257b8126fd62e618d2ea24683f16e0ef1b06c339ee2fce725ab37eebafbaff7"
+   "bytes": 25040,
+   "sha256": "ff0873333f429b039d543b5d890c811c246d4fd581cde73bf7acd2f04737caa4"
   },
   "assets/manifest.json": {
    "bytes": 3687,
-   "sha256": "9466a821b1f7c364bc933fd5e3d18644e44cab761f638357adcf5200d6631f2d"
+   "sha256": "51e94b6f246ef6f86ba07818b949b9e75778999d48c3b4abcd48a6495721d91c"
   },
   "assets/tools/caregiver_state.py": {
    "bytes": 80497,
@@ -201,7 +201,7 @@
   },
   "playbooks/INDEX.md": {
    "bytes": 24077,
-   "sha256": "6356489042a55e4084e9f7a99c9ef293fbc10b751da53871e96f20b747fc4fad"
+   "sha256": "bad96ce710920d4c84201b14ba085ae29e77f5e738d1005c12b029ff533552da"
   },
   "playbooks/abused-legit-brand-pack.md": {
    "bytes": 5490,
@@ -280,8 +280,8 @@
    "sha256": "de1a0022ac6a4627b30aa47ac45e2fb4a51f1047be2f05f78582ab058980a858"
   },
   "playbooks/email-getting-started.md": {
-   "bytes": 12693,
-   "sha256": "e093bd5a00f4acbde69b42b690bd5e527ca76a112076e71e9f435b23ad7d65ac"
+   "bytes": 14006,
+   "sha256": "728058368e1015d2ced2018f6897576b49b00cdb4c19ce728ebdef95a4915023"
   },
   "playbooks/email-paste-verdict.md": {
    "bytes": 21014,
@@ -312,8 +312,8 @@
    "sha256": "58c7bbf8210d3b1c10eff8245671feb61a4520f944de1d6a6c5f8df6fb9f191e"
   },
   "playbooks/fortress-pair-handshake.md": {
-   "bytes": 6424,
-   "sha256": "9f9f6658ca3641f4ed29e30efa49c2fcf06eaf9d6b781cf6f34688d48c6d9203"
+   "bytes": 7172,
+   "sha256": "daab5b373f6479c496a98987f91745b30faea377fdcab7d9603bf0657d5fc69e"
   },
   "playbooks/fortress-update-check.md": {
    "bytes": 7882,
@@ -341,7 +341,7 @@
   },
   "playbooks/index.json": {
    "bytes": 31429,
-   "sha256": "924047f072a521f01c347e5bc4b2af529533aabca67ceab26b1513752988bfce"
+   "sha256": "af95a18161dab4a2f4d84883f0cde4541a915591e27eb4841f2b44a580e4a628"
   },
   "playbooks/international-privacy-packs.md": {
    "bytes": 16323,
