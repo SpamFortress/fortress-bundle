@@ -9,7 +9,7 @@ Version: the installed bundle is the source of truth. Read `version` from `$FORT
 Install steps (ask first):
 - Write the installer from the fenced block below.
 - Confirm `sha256sum` equals the fence hash.
-- Run `python3 fortress_fetch_bundle.py --lane <fortress_lane from memory> --tz <owner tz>`.
+- Run `python3 fortress_fetch_bundle.py --lane <fortress_lane from memory> --tz <owner tz>`. On success it prints `Fortress bundle installed. The fingerprint check passed (sha256 ...)`, then the instance path. Tell the owner in one line: "Fortress tools installed. The fingerprint check passed." Never call an install done without that line.
 - Save the printed remember line to this bot's memory.
 - Turn on updates: in `$FORTRESS_HOME/private/settings.json` set only `fortress_feed_url` to `https://raw.githubusercontent.com/SpamFortress/fortress-bundle/main/feed/phone.json` (keep every other key), then run `fortress_update.py record-installed --version <V>` where `<V>` is `version` in `$FORTRESS_HOME/bundle-manifest.json` (the installed bundle, never this text).
 
@@ -93,7 +93,9 @@ def main():
  a=ap.parse_args()
  try:
   data=Path(a.from_file).read_bytes()if a.from_file else fetch_exact(PINNED_URL)
-  print(install(verify_bundle(data,PINNED_SHA256),lane=a.lane,tz=a.tz))
+  fh=install(verify_bundle(data,PINNED_SHA256),lane=a.lane,tz=a.tz)
+  print(f"Fortress bundle installed. The fingerprint check passed (sha256 {PINNED_SHA256}).")
+  print(fh)
  except Exception as e:print(f"Fortress bundle check failed: {e}. Nothing was installed.");sys.exit(2)
 if __name__=="__main__":main()
 ````
