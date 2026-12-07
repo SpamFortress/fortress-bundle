@@ -1,6 +1,12 @@
 Verified tool and data bundle for the Phone Fortress and Email Fortress bots.
 
-The 1.2.16 tools package is `fortress-bundle-1.2.16.tar` on the `v1.2.16` tag (after the owner tags it). It is the 1.2.15 bundle plus a full update feed: Apply now carries every file that changed since 1.2.11 (helpers, playbooks and data), checked against this release's bundle manifest, and an older updater finishes the new files through the 1.2.16 helper it installs. Before installing anything, the bots check its SHA-256 fingerprint:
+The 1.2.17 tools package is `fortress-bundle-1.2.17.tar` on the `v1.2.17` tag (after the owner tags it). It is the 1.2.16 bundle plus a first-run setup fix: the Email Fortress start guide now sends its short why widget first, confirms every step by widget, asks the time zone before any routine, and labels the preferred option "(recommended)" (plus the matching Phone Fortress pairing change). Before installing anything, the bots check its SHA-256 fingerprint:
+
+```
+47d7caf7263b0b65f7866870b8159344fc22a87431a7da0c36eab8514269449d  fortress-bundle-1.2.17.tar
+```
+
+The 1.2.16 package remains on the `v1.2.16` tag, unchanged. It is the 1.2.15 bundle plus a full update feed: Apply now carries every file that changed since 1.2.11 (helpers, playbooks and data), checked against this release's bundle manifest, and an older updater finishes the new files through the 1.2.16 helper it installs. Before installing anything, the bots check its SHA-256 fingerprint:
 
 ```
 dc6b3a8693f7cb4c23c6e11fb96fd410e3369d1a95d59acd90885424bda90a0d  fortress-bundle-1.2.16.tar

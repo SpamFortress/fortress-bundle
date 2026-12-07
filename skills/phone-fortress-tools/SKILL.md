@@ -4,12 +4,12 @@ description: Pinned bundle loader and install steps.
 ---
 This bot keeps its own private instance folder under $FORTRESS_HOME. Helpers, data, and full skill texts live in the pinned bundle and are installed only after the fingerprint matches.
 
-Version: the installed bundle is the source of truth. Read `version` from `$FORTRESS_HOME/bundle-manifest.json`. The pin below (1.2.16) is only for a fresh install; if the installed bundle is the same or newer, keep it: never reinstall or downgrade over it. Updates arrive only through phone-fortress-update-check.
+Version: the installed bundle is the source of truth. Read `version` from `$FORTRESS_HOME/bundle-manifest.json`. The pin below (1.2.17) is only for a fresh install; if the installed bundle is the same or newer, keep it: never reinstall or downgrade over it. Updates arrive only through phone-fortress-update-check.
 
 Install steps (ask first):
 - Write the installer from the fenced block below.
 - Confirm `sha256sum` equals the fence hash.
-- Run `python3 fortress_fetch_bundle.py --lane <fortress_lane from memory> --tz <owner tz>`.
+- Run `python3 fortress_fetch_bundle.py --lane <fortress_lane from memory> --tz <owner tz>`. On success it prints `Fortress bundle installed. The fingerprint check passed (sha256 ...)`, then the instance path. Tell the owner in one line: "Fortress tools installed. The fingerprint check passed." Never call an install done without that line.
 - Save the printed remember line to this bot's memory.
 - Turn on updates: in `$FORTRESS_HOME/private/settings.json` set only `fortress_feed_url` to `https://raw.githubusercontent.com/SpamFortress/fortress-bundle/main/feed/phone.json` (keep every other key), then run `fortress_update.py record-installed --version <V>` where `<V>` is `version` in `$FORTRESS_HOME/bundle-manifest.json` (the installed bundle, never this text).
 
@@ -21,14 +21,14 @@ Older skill names inside bundle texts mean this bot's own skills: `fortress-tool
 
 Schemas, rules, and helper reference: `$FORTRESS_HOME/originals/fortress-tools.skeleton.md` (ignore its old One-time setup section).
 
-````asset path=installer/fortress_fetch_bundle.py sha256=06106a602144ee14f5af60a127ea945749ba11e482cd5a8e58740829c2f1265e
+````asset path=installer/fortress_fetch_bundle.py sha256=ea26584e2a0a4f21b633556e02f2636995af29ecbdc88d7e02fab4ef1fb7db90
 #!/usr/bin/env python3
 import hashlib,json,os,sys,tarfile,tempfile,subprocess,io
 from pathlib import Path
 import urllib.request as ur
 from urllib.parse import urlsplit
-PINNED_URL="https://raw.githubusercontent.com/SpamFortress/fortress-bundle/refs/tags/v1.2.16/fortress-bundle-1.2.16.tar"
-PINNED_SHA256="dc6b3a8693f7cb4c23c6e11fb96fd410e3369d1a95d59acd90885424bda90a0d"
+PINNED_URL="https://raw.githubusercontent.com/SpamFortress/fortress-bundle/refs/tags/v1.2.17/fortress-bundle-1.2.17.tar"
+PINNED_SHA256="47d7caf7263b0b65f7866870b8159344fc22a87431a7da0c36eab8514269449d"
 MAX_BYTES=8388608
 def _ok(u):
  p=urlsplit(u);return isinstance(u,str)and u.startswith("https://")and p.hostname and"@"not in p.netloc and not any(c.isspace()for c in u)
@@ -93,7 +93,9 @@ def main():
  a=ap.parse_args()
  try:
   data=Path(a.from_file).read_bytes()if a.from_file else fetch_exact(PINNED_URL)
-  print(install(verify_bundle(data,PINNED_SHA256),lane=a.lane,tz=a.tz))
+  fh=install(verify_bundle(data,PINNED_SHA256),lane=a.lane,tz=a.tz)
+  print(f"Fortress bundle installed. The fingerprint check passed (sha256 {PINNED_SHA256}).")
+  print(fh)
  except Exception as e:print(f"Fortress bundle check failed: {e}. Nothing was installed.");sys.exit(2)
 if __name__=="__main__":main()
 ````
