@@ -1,6 +1,6 @@
 {
  "format": "fortress-bundle/1",
- "version": "1.2.18",
+ "version": "1.2.19",
  "sources": {
   "email_candidate_sha256": "dc3614e5253111c7efe3fa6e46cd2570d59cfc6612ab8d53f771f5bf64064dd7",
   "lane_map_sha256": "771f804dc681f27ea405f85b2fc1d5c4d1c819fbff41244e7d26049d04925aab",
@@ -92,20 +92,20 @@
    "sha256": "5937de04cf05b214f7373f3c1a629234808c190f10e16da8987d4a764dfabeb1"
   },
   "assets/data/whats-new.md": {
-   "bytes": 26133,
-   "sha256": "65d18f64a45f9ac388618d2967b020efd6ecfd927619f6a5913a4fb6736b9f5a"
+   "bytes": 27423,
+   "sha256": "771b75a0e52468a66f546a6bebce6467ef74f4b84aea54ebdb94f970fd1d7a96"
   },
   "assets/lane/email/data/whats-new.md": {
-   "bytes": 26149,
-   "sha256": "9364c6a402826cf41ceee84b933e9c90a7cfdb193515b3ed8020253e68986807"
+   "bytes": 27439,
+   "sha256": "029ffcc8a22d6d5920ec85cfb6aa107c51a02f1ab1c3ee9d0e46fdd9a6b276f6"
   },
   "assets/lane/phone/data/whats-new.md": {
-   "bytes": 26133,
-   "sha256": "65d18f64a45f9ac388618d2967b020efd6ecfd927619f6a5913a4fb6736b9f5a"
+   "bytes": 27423,
+   "sha256": "771b75a0e52468a66f546a6bebce6467ef74f4b84aea54ebdb94f970fd1d7a96"
   },
   "assets/manifest.json": {
    "bytes": 3687,
-   "sha256": "70b6772d4ac6579fbc24b25b00597a8082922039bd315b186291436affc7b2f2"
+   "sha256": "0ecc5e236051da14f3090f1f71aba11e3d9cb45acbb9487174782f83e08907de"
   },
   "assets/tools/caregiver_state.py": {
    "bytes": 80497,
@@ -148,8 +148,8 @@
    "sha256": "921c760d7bb08c5a9092d06a8be6a7f5c77a5e0445b529be1a54e1d30eaba221"
   },
   "assets/tools/fortress_update.py": {
-   "bytes": 68987,
-   "sha256": "f57d45f724f6ab68655189e49e5c57859d27e45f8297452ac90f1647a45e167e"
+   "bytes": 72517,
+   "sha256": "488256a30cb0178f961dd47f4e153429d6b362c3f4a9672c2adc69445bfdfe32"
   },
   "assets/tools/inspect-attachment.py": {
    "bytes": 32533,
@@ -201,7 +201,7 @@
   },
   "playbooks/INDEX.md": {
    "bytes": 24303,
-   "sha256": "0a92603dbe7ced746c04ea9795d56c866fedab2b9fce844cae1f5cdee7e2cb9a"
+   "sha256": "999cee9322db3f93c920e9c02c4d9cc387c51644e60b1f56787d8581e14b9b95"
   },
   "playbooks/abused-legit-brand-pack.md": {
    "bytes": 5490,
@@ -216,16 +216,16 @@
    "sha256": "9c9284acf58fb31f3547f269307aa42db73c5ffb52c7aab4f99db3396bed812b"
   },
   "playbooks/aol-mail-harden.md": {
-   "bytes": 1323,
-   "sha256": "166063c4883a60179057ca1713134630580dc7bc2803292afa7d8b59ffbdd2fa"
+   "bytes": 1523,
+   "sha256": "7bec33b0217150e8d2d54e7bc8d7cc74bc8c7a2d2375afa9f6c01a0e40ae525c"
   },
   "playbooks/app-tos-data-sale-scrub.md": {
    "bytes": 1944,
    "sha256": "1be4388ad4c9ad3e4e6e0eb1f78e025bb24cbccf52890f09e3a384481fbc593e"
   },
   "playbooks/apple-mail-harden.md": {
-   "bytes": 6417,
-   "sha256": "add9f099f0d36cda66664d97d64969749513127b75920b8c4cf5761da0e4571d"
+   "bytes": 6617,
+   "sha256": "9ebbb5702af0b05a2981db1a45f53b54a1ee1d14e4ab9cef659406d8ca0ad554"
   },
   "playbooks/calendar-invite-spam.md": {
    "bytes": 1375,
@@ -280,12 +280,12 @@
    "sha256": "de1a0022ac6a4627b30aa47ac45e2fb4a51f1047be2f05f78582ab058980a858"
   },
   "playbooks/email-fortress-checks.md": {
-   "bytes": 4465,
-   "sha256": "01b283f90e01288ba339e1cab6947672fd1d090e2dd73730bc718e73329bc684"
+   "bytes": 5018,
+   "sha256": "c7c5e69eb2a940a793b1ebbd0851b0cbe024ba630a2276ba5a01ad601a1da394"
   },
   "playbooks/email-getting-started.md": {
-   "bytes": 20985,
-   "sha256": "05af58b52a722d939f2476d34980a889f39029233c4f5061d635c030fc19a4be"
+   "bytes": 23325,
+   "sha256": "24253c4e976470e0b7a9af6f4d28f915a52707ce92f8b13a09937d9c068f6193"
   },
   "playbooks/email-paste-verdict.md": {
    "bytes": 21014,
@@ -296,8 +296,8 @@
    "sha256": "f68628afedbf018087fc50304aedb7180da13902b20a771922e4bed65a6f70b2"
   },
   "playbooks/email-setup-first.md": {
-   "bytes": 7147,
-   "sha256": "e897e0e74addf3713502325de84719008d629d098573e452a7fb0ff49e101c8d"
+   "bytes": 7396,
+   "sha256": "af4f5f19fb5da674840bf9dbbbdb697354fa29c11e8d96916fd896199d3782a2"
   },
   "playbooks/enforced-unsub-recheck.md": {
    "bytes": 6640,
@@ -316,8 +316,8 @@
    "sha256": "58c7bbf8210d3b1c10eff8245671feb61a4520f944de1d6a6c5f8df6fb9f191e"
   },
   "playbooks/fortress-pair-handshake.md": {
-   "bytes": 8169,
-   "sha256": "891675be59f8e6501abfc21b2a7f95482cdd4fb3828743ee38f661b2fe3c382d"
+   "bytes": 8618,
+   "sha256": "2e675512a24b26570ddb9b117b50397c46ec283aed91f21fd934f3c026460896"
   },
   "playbooks/fortress-update-check.md": {
    "bytes": 7882,
@@ -332,12 +332,12 @@
    "sha256": "b50444136225aaf05273f6df6fa45503a7e0f788735b5654693371ebe3c7666c"
   },
   "playbooks/gmail-mail-harden.md": {
-   "bytes": 10927,
-   "sha256": "9a44153c125bd7c83fb8ef8ade1feebc2d6db9a30b4267c29c4291b0ed3db010"
+   "bytes": 11081,
+   "sha256": "1eee46f1f6033a10a886dd79dbb06181e6ba53d90a4ed7a36a07cbbbb54aebe4"
   },
   "playbooks/gmx-webde-mail-harden.md": {
-   "bytes": 2059,
-   "sha256": "7f192ad6c57242d80fbcd9c6161396a26d614eb4ef62aa83577fc0b13758cfe6"
+   "bytes": 2259,
+   "sha256": "26c514737b2a2efa6deee1f3cb305ff5edb0e8b1a7ffb5cedeae4222b8f078e2"
   },
   "playbooks/hibp-breach-watch.md": {
    "bytes": 4514,
@@ -345,7 +345,7 @@
   },
   "playbooks/index.json": {
    "bytes": 31767,
-   "sha256": "cb096f2eb1724f5c030d181690fbbe56bd2e3bd6ac52bad016a4ee054d0e2cec"
+   "sha256": "b77a28d768ce0e835b092c7b37a62a9f9d7dd06a2d8035535c4be0b926cedb8a"
   },
   "playbooks/international-privacy-packs.md": {
    "bytes": 16323,
@@ -384,20 +384,20 @@
    "sha256": "3ad9d99dbee5674259e3cafe58c202fc73eed085407846c4fcf9875e438b8060"
   },
   "playbooks/outlook-mail-harden.md": {
-   "bytes": 4349,
-   "sha256": "fde93e9d21371bcfc2fdf995920a9f2070b30848ed02bab1a6bfef6420802704"
+   "bytes": 4549,
+   "sha256": "0d32e38d69154a5dc9d150311d2aee596d013ce16b8fe3648aacb7356a22cc31"
   },
   "playbooks/phish-takedown-drafts.md": {
    "bytes": 2141,
    "sha256": "c38bd0b495ad34c9ea342250b63b93c7273fafcdd7fd21bcc0a4e5eb7c19e42e"
   },
   "playbooks/phone-getting-started.md": {
-   "bytes": 10290,
-   "sha256": "1498e0e547c045d43632cd7f7d847aaf57de560fa5ac17859f89e568e681295c"
+   "bytes": 10330,
+   "sha256": "b56a7281648ecbfe65ba75c1a678ece42e07cada3769632409a9f3a0514f55ac"
   },
   "playbooks/phone-setup-first.md": {
-   "bytes": 15632,
-   "sha256": "d9f9e2d87d6f79665fbae895cc3395a51e8dc25518c32fe142332040476c85d6"
+   "bytes": 15862,
+   "sha256": "edeb24b3ce7697ed5482a5a1aaec41fac09e81e912999a77d52857191f4da4de"
   },
   "playbooks/political-spam-handling.md": {
    "bytes": 1671,
@@ -412,12 +412,12 @@
    "sha256": "6f11dbeafc205199f8086d802e090479b8ed7f87a5240e6de766f2bacf511fe0"
   },
   "playbooks/proton-mail-harden.md": {
-   "bytes": 2053,
-   "sha256": "cdbc2023bdaa2f35ea4efe7d3d53d4cbb24d2459aa379e02e357877ed0f2de54"
+   "bytes": 2253,
+   "sha256": "592c3b1756e6fac90dafd70e495fe3e550091308ec5171e5a47fb3cbf7875713"
   },
   "playbooks/regional-mail-harden.md": {
-   "bytes": 3448,
-   "sha256": "7332db525a945215d08a618af66437846faf3bf378dc5a013c19aa3e7c433ea0"
+   "bytes": 3648,
+   "sha256": "86033d61d372df1afb6749524ebce771d1019bf0c4774880642fba0b982b2416"
   },
   "playbooks/regulator-scam-packet.md": {
    "bytes": 4342,
@@ -468,12 +468,12 @@
    "sha256": "76b8045df9b29d0ecf31a9e281e21030b0445c19a812fe25d702e1a0cb6cc35a"
   },
   "playbooks/yahoo-mail-harden.md": {
-   "bytes": 2128,
-   "sha256": "46e0faa1bae034b3adf8f772c5deeb706ddfad3bde11f3a2026b071451fc77f2"
+   "bytes": 2328,
+   "sha256": "9842ac6969e70f7baf075f764dc0139627713c8831d891f84d3c96155b5666ab"
   },
   "playbooks/zoho-mail-harden.md": {
-   "bytes": 953,
-   "sha256": "87999ac37f39bcccabf30f824876be0969d839a83195fadfd22592b43578f1a0"
+   "bytes": 1153,
+   "sha256": "eaa1b1500e3a24d10cf88a60c6e33178885fae67ab19ef455982e2663e41e221"
   }
  }
 }

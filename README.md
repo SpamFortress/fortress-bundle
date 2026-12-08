@@ -1,6 +1,12 @@
 Verified tool and data bundle for the Phone Fortress and Email Fortress bots.
 
-The 1.2.18 tools package is `fortress-bundle-1.2.18.tar` on the `v1.2.18` tag (after the owner tags it). It is the 1.2.17 bundle plus first-run setup fixes for both lanes: one widget per turn with a "(recommended)" option, the time zone asked first, routines created by the start guide only after the owner turns them on, a pinned-version check after install, and shared-skill staleness detection. Before installing anything, the bots check its SHA-256 fingerprint:
+The 1.2.19 tools package is `fortress-bundle-1.2.19.tar` on the `v1.2.19` tag (after the owner tags it). It is the 1.2.18 bundle plus honest setup buttons for both lanes: "(recommended)" only on real defaults that need no hunting in settings (never on check-ins or questions about the owner's own facts), setup resumes after a pairing message, routines are created with their exact slug ids, and the updater's skill readback ignores YAML folding of the frontmatter. Before installing anything, the bots check its SHA-256 fingerprint:
+
+```
+d49a18d091a637fcd2b4601d7212fd7c826bb445a8967931eb2f91f665ce01c4  fortress-bundle-1.2.19.tar
+```
+
+The 1.2.18 package remains on the `v1.2.18` tag, unchanged. It is the 1.2.17 bundle plus first-run setup fixes for both lanes: one widget per turn with a "(recommended)" option, the time zone asked first, routines created by the start guide only after the owner turns them on, a pinned-version check after install, and shared-skill staleness detection. Before installing anything, the bots check its SHA-256 fingerprint:
 
 ```
 7aae372509be5323f5f237543994e47da08457289a308b7e794c6e297f5645c1  fortress-bundle-1.2.18.tar

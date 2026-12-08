@@ -1,0 +1,1 @@
+It is the 1.2.18 bundle plus honest setup buttons for both lanes: "(recommended)" only on real defaults that need no hunting in settings (never on check-ins or questions about the owner's own facts), setup resumes after a pairing message, routines are created with their exact slug ids, and the updater's skill readback ignores YAML folding of the frontmatter.
