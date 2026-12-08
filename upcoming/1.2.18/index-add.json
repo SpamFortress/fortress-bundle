@@ -1,0 +1,8 @@
+[
+ {
+  "description": "Email Fortress quiet checks: the five routines, created one at a time only after the owner's turn-on tap in setup step 11.",
+  "lane": "email",
+  "name": "email-fortress-checks",
+  "path": "playbooks/email-fortress-checks.md"
+ }
+]

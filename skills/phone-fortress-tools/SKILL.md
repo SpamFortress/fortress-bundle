@@ -2,14 +2,16 @@
 name: phone-fortress-tools
 description: Pinned bundle loader and install steps.
 ---
+fortress-template: 1.2.18
 This bot keeps its own private instance folder under $FORTRESS_HOME. Helpers, data, and full skill texts live in the pinned bundle and are installed only after the fingerprint matches.
 
-Version: the installed bundle is the source of truth. Read `version` from `$FORTRESS_HOME/bundle-manifest.json`. The pin below (1.2.17) is only for a fresh install; if the installed bundle is the same or newer, keep it: never reinstall or downgrade over it. Updates arrive only through phone-fortress-update-check.
+Version: the installed bundle is the source of truth. Read `version` from `$FORTRESS_HOME/bundle-manifest.json`. The pin below (1.2.18) is only for a fresh install; if the installed bundle is the same or newer, keep it: never reinstall or downgrade over it. Updates arrive only through phone-fortress-update-check.
 
-Install steps (ask first):
+Install steps (only after the owner's yes on the newest install widget, phone-fortress-start 2c; after a Not now, a later yes needs a fresh install widget, and a typed reply answers only the newest widget):
 - Write the installer from the fenced block below.
 - Confirm `sha256sum` equals the fence hash.
-- Run `python3 fortress_fetch_bundle.py --lane <fortress_lane from memory> --tz <owner tz>`. On success it prints `Fortress bundle installed. The fingerprint check passed (sha256 ...)`, then the instance path. Tell the owner in one line: "Fortress tools installed. The fingerprint check passed." Never call an install done without that line.
+- Run `python3 fortress_fetch_bundle.py --lane <fortress_lane from memory> --tz <owner tz from setup step 2b>`. It installs into this bot's new folder, `$HOME/fortress-data/instances/fx-…`; other Fortress bots on the same computer keep their own folders there: never reuse, move or overwrite one. On success it prints `Fortress bundle installed. The fingerprint check passed (sha256 ...)`, then the instance path. Tell the owner in one line: "Fortress tools installed. The fingerprint check passed." Never call an install done without that line.
+- Pin check: read `version` from `$FORTRESS_HOME/bundle-manifest.json`. It must equal `PINNED_VERSION` in the fence and the version in the Bundle source memory note. If either differs (or the installer printed `Fortress install stopped`), stop: tell the owner "The Fortress tools version doesn't match this template (got X, expected Y), so I've stopped setup here." Don't continue setup or run helpers until it's fixed. If this skill's pin is older than the Bundle source note, or this text doesn't start with `fortress-template: 1.2.18` (or newer), it is an older shared copy of this skill from another bot: say so and don't install from it.
 - Save the printed remember line to this bot's memory.
 - Turn on updates: in `$FORTRESS_HOME/private/settings.json` set only `fortress_feed_url` to `https://raw.githubusercontent.com/SpamFortress/fortress-bundle/main/feed/phone.json` (keep every other key), then run `fortress_update.py record-installed --version <V>` where `<V>` is `version` in `$FORTRESS_HOME/bundle-manifest.json` (the installed bundle, never this text).
 
@@ -21,14 +23,15 @@ Older skill names inside bundle texts mean this bot's own skills: `fortress-tool
 
 Schemas, rules, and helper reference: `$FORTRESS_HOME/originals/fortress-tools.skeleton.md` (ignore its old One-time setup section).
 
-````asset path=installer/fortress_fetch_bundle.py sha256=ea26584e2a0a4f21b633556e02f2636995af29ecbdc88d7e02fab4ef1fb7db90
+````asset path=installer/fortress_fetch_bundle.py sha256=01dad04d69af9ea2f813e0d9b0b63c6e0cb56c76599d50cd27284e41689fd625
 #!/usr/bin/env python3
 import hashlib,json,os,sys,tarfile,tempfile,subprocess,io
 from pathlib import Path
 import urllib.request as ur
 from urllib.parse import urlsplit
-PINNED_URL="https://raw.githubusercontent.com/SpamFortress/fortress-bundle/refs/tags/v1.2.17/fortress-bundle-1.2.17.tar"
-PINNED_SHA256="47d7caf7263b0b65f7866870b8159344fc22a87431a7da0c36eab8514269449d"
+PINNED_URL="https://raw.githubusercontent.com/SpamFortress/fortress-bundle/refs/tags/v1.2.18/fortress-bundle-1.2.18.tar"
+PINNED_SHA256="7aae372509be5323f5f237543994e47da08457289a308b7e794c6e297f5645c1"
+PINNED_VERSION="1.2.18"
 MAX_BYTES=8388608
 def _ok(u):
  p=urlsplit(u);return isinstance(u,str)and u.startswith("https://")and p.hostname and"@"not in p.netloc and not any(c.isspace()for c in u)
@@ -69,9 +72,10 @@ def install(files,*,lane,tz,home=None):
  home=Path(home or os.environ.get("HOME","/tmp"))
  br="assets/tools/fortress_bootstrap.py"
  tmp=Path(tempfile.mkdtemp());(tmp/"fortress_bootstrap.py").write_bytes(files[br])
+ base=home/"fortress-data"/"instances";before=set(base.iterdir())if base.is_dir()else set()
  env=os.environ.copy();env["HOME"]=str(home)
  if subprocess.run([sys.executable,str(tmp/"fortress_bootstrap.py"),"init","--tz",tz,"--lane",lane],capture_output=True,env=env,timeout=20).returncode:raise ValueError("init")
- ds=list((home/"fortress-data"/"instances").iterdir())
+ ds=[d for d in base.iterdir()if d not in before]
  if len(ds)!=1:raise ValueError("inst")
  FH=ds[0]
  for p,d in files.items():
@@ -93,9 +97,14 @@ def main():
  a=ap.parse_args()
  try:
   data=Path(a.from_file).read_bytes()if a.from_file else fetch_exact(PINNED_URL)
-  fh=install(verify_bundle(data,PINNED_SHA256),lane=a.lane,tz=a.tz)
-  print(f"Fortress bundle installed. The fingerprint check passed (sha256 {PINNED_SHA256}).")
-  print(fh)
+  files=verify_bundle(data,PINNED_SHA256)
+  bv=json.loads(files["bundle-manifest.json"]).get("version")
+  if bv!=PINNED_VERSION:raise ValueError(f"bundle version {bv} is not the pinned {PINNED_VERSION}")
+  fh=install(files,lane=a.lane,tz=a.tz)
  except Exception as e:print(f"Fortress bundle check failed: {e}. Nothing was installed.");sys.exit(2)
+ iv=json.loads((Path(fh)/"bundle-manifest.json").read_text()).get("version")
+ if iv!=PINNED_VERSION:print(f"Fortress install stopped: installed version {iv} is not the pinned {PINNED_VERSION}. Do not continue setup.");sys.exit(3)
+ print(f"Fortress bundle {PINNED_VERSION} installed. The fingerprint check passed (sha256 {PINNED_SHA256}). Version check passed.")
+ print(fh)
 if __name__=="__main__":main()
 ````

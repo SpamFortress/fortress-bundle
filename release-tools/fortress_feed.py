@@ -13,7 +13,8 @@ owners who update with Apply. A full feed carries every installed file that diff
   extra_patches  playbooks/, originals/ and bundle-manifest.json (kind file). Older updaters ignore this key; it is still
                  covered by the manifest hash the owner approves, and the 1.2.16 helper finishes it from the sealed plan.
   release        {version, bundle_manifest_sha256}: every file patch must equal the file in that bundle manifest.
-  skill patches  optional (required:false) lane tools skill from skills/<lane>-fortress-tools/SKILL.md.
+  skill patches  optional (required:false) lane skills from skills/<lane>-fortress-tools/SKILL.md and (1.2.18+)
+                 skills/<lane>-fortress-start/SKILL.md, so Apply also refreshes the start guide in the owner's shared library.
 """
 import argparse, hashlib, io, json, re, sys, tarfile
 from pathlib import Path
@@ -73,10 +74,11 @@ def build(repo, version, from_min):
             except UnicodeDecodeError: raise SystemExit(f"{p}: not UTF-8 text; the feed carries text bodies only")
         def pid(p): return f"{version}-" + re.sub(r"[^A-Za-z0-9._-]", "_", p)[:60] + "-" + sha(p)[:8]
         patches = [{"id": pid(p), "kind": "tool" if p.startswith("tools/") else "data", "target": p, "sha256": sha(new[p]), "body": body(p), "required": True} for p in tracked]
-        sk = repo / "skills" / f"{lane}-fortress-tools" / "SKILL.md"
-        if sk.exists():
-            t = sk.read_text()
-            patches.append({"id": f"{version}-skill-{lane}-fortress-tools", "kind": "skill", "target": f"{lane}-fortress-tools", "sha256": sha(t), "body": t, "required": False})
+        for name in (f"{lane}-fortress-tools", f"{lane}-fortress-start"):
+            sk = repo / "skills" / name / "SKILL.md"
+            if sk.exists():
+                t = sk.read_text()
+                patches.append({"id": f"{version}-skill-{name}", "kind": "skill", "target": name, "sha256": sha(t), "body": t, "required": False})
         extras = [{"id": pid(p), "kind": "file", "target": p, "sha256": sha(new[p]), "body": body(p), "required": True} for p in extra]
         feed = {"format": "fortress-patch/1", "lane": lane, "version": version, "from_min": from_min, "source_url": RAW.format(lane=lane),
                 "release": {"version": version, "bundle_manifest_sha256": sha(bm_bytes)}, "patches": patches, "extra_patches": extras}

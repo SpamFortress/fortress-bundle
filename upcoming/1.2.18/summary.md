@@ -1,0 +1,1 @@
+It is the 1.2.17 bundle plus first-run setup fixes for both lanes: one widget per turn with a "(recommended)" option, the time zone asked first, routines created by the start guide only after the owner turns them on, a pinned-version check after install, and shared-skill staleness detection.
