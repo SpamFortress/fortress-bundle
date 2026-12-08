@@ -23,14 +23,14 @@ Older skill names inside bundle texts mean this bot's own skills: `fortress-tool
 
 Schemas, rules, and helper reference: `$FORTRESS_HOME/originals/fortress-tools.skeleton.md` (ignore its old One-time setup section).
 
-````asset path=installer/fortress_fetch_bundle.py sha256=05cd1803cf4005baf4686bd67d326777a6172ec0d007d5036caedb1927e95133
+````asset path=installer/fortress_fetch_bundle.py sha256=01dad04d69af9ea2f813e0d9b0b63c6e0cb56c76599d50cd27284e41689fd625
 #!/usr/bin/env python3
 import hashlib,json,os,sys,tarfile,tempfile,subprocess,io
 from pathlib import Path
 import urllib.request as ur
 from urllib.parse import urlsplit
 PINNED_URL="https://raw.githubusercontent.com/SpamFortress/fortress-bundle/refs/tags/v1.2.18/fortress-bundle-1.2.18.tar"
-PINNED_SHA256="ea6e61f53f6b06d21bf7dfb082370d962528714e62e0b05ca31d69b133a9a216"
+PINNED_SHA256="7aae372509be5323f5f237543994e47da08457289a308b7e794c6e297f5645c1"
 PINNED_VERSION="1.2.18"
 MAX_BYTES=8388608
 def _ok(u):
