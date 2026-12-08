@@ -2,7 +2,8 @@
 name: email-fortress-tools
 description: Pinned bundle loader and install steps.
 ---
-fortress-template: 1.2.18
+Skill stamp: email-fortress-tools 1.2.18
+
 This bot keeps its own private instance folder under $FORTRESS_HOME. Helpers, data, and full skill texts live in the pinned bundle and are installed only after the fingerprint matches.
 
 Version: the installed bundle is the source of truth. Read `version` from `$FORTRESS_HOME/bundle-manifest.json`. The pin below (1.2.17) is only for a fresh install; if the installed bundle is the same or newer, keep it: never reinstall or downgrade over it. Updates arrive only through email-fortress-update-check.
@@ -11,7 +12,7 @@ Install steps (only after the owner's yes on the newest install widget, email-fo
 - Write the installer from the fenced block below.
 - Confirm `sha256sum` equals the fence hash.
 - Run `python3 fortress_fetch_bundle.py --lane <fortress_lane from memory> --tz <owner_tz from memory>`. On success it prints `Fortress bundle <version> installed. The fingerprint check passed (sha256 ...). Version check passed.`, then this bot's new folder, `$HOME/fortress-data/instances/fx-…`. Other Fortress bots on the same computer keep their own folders there; never reuse, move or overwrite one. Tell the owner in one line: "Fortress tools installed. The fingerprint check passed." Never call an install done without that line.
-- Pin check: read `version` from `$FORTRESS_HOME/bundle-manifest.json`. It must equal `PINNED_VERSION` in the fence and the version in the Bundle source memory note. If either differs (or the installer printed `Fortress install stopped`), stop: tell the owner "The Fortress tools version doesn't match this template (got X, expected Y), so I've stopped setup here." Don't continue setup or run helpers until it's fixed. If this skill's pin is older than the Bundle source note, or this text doesn't start with `fortress-template: 1.2.18` (or newer), it is an older shared copy of this skill from another bot: say so and don't install from it.
+- Pin check: read `version` from `$FORTRESS_HOME/bundle-manifest.json`. It must equal `PINNED_VERSION` in the fence and the version in the Bundle source memory note. If either differs (or the installer printed `Fortress install stopped`), stop: tell the owner "The Fortress tools version doesn't match this template (got X, expected Y), so I've stopped setup here." Don't continue setup or run helpers until it's fixed. If this skill's pin is older than the Bundle source note, it is an older shared copy of this skill from another bot: say so and don't install from it.
 - Save the printed remember line to this bot's memory.
 - Turn on updates: in `$FORTRESS_HOME/private/settings.json` set only `fortress_feed_url` to `https://raw.githubusercontent.com/SpamFortress/fortress-bundle/main/feed/email.json` (keep every other key), then run `fortress_update.py record-installed --version <V>` where `<V>` is `version` in `$FORTRESS_HOME/bundle-manifest.json` (the installed bundle, never this text).
 

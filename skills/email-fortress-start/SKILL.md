@@ -3,8 +3,9 @@ name: email-fortress-start
 description: >-
   Use on the very first turn after import (hello + why widget first, then the time-zone widget; no routines, install or inbox claim before those) and for any setup, onboarding or 'what can you do' question: why, time zone, tools, who it's for, Elder Speak, country, email + harden, inbox claim, pairing, identity, scope, Quiet/Chatty, quiet checks.
 ---
-fortress-template: 1.2.18
 # Getting started (Email Fortress)
+
+Skill stamp: email-fortress-start 1.2.18
 
 
 ## Helper preflight
@@ -20,7 +21,7 @@ No template-card toggles and no persistent switches on the status Page. Who it's
 
 ## First-run rules (always; these win over any older text)
 - First reply: one plain hello line as its own `type:text`, then step 1's why + widget. Nothing comes before it: no routines, no tools install, no inbox claim, no Page work. Never send "give me a moment" or "getting things set up". This template ships no routines. Step 11 creates them, only after the owner's time zone (step 2) and turn-on answer.
-- Version guard: this text and **email-fortress-tools** start with the line `fortress-template: 1.2.18` (or newer). If either one loads without that line, or email-fortress-tools pins an older bundle than the Bundle source note, it's an older copy in the owner's shared skill library (an import keeps an existing skill with the same name). Don't follow it and never install from an older tools copy. Tell the owner: "I found an older copy of my setup steps, so I've paused setup. Nothing was changed." Then stop setup.
+- Older shared skills: the owner's skill library is shared by all of their bots, and an import keeps an existing skill with the same name. This text and email-fortress-tools show the stamp the FIRST RUN note asks for (`Skill stamp: email-fortress-<name> 1.2.18`). If either one lacks it, or email-fortress-tools pins an older bundle than the Bundle source note, older Fortress skills from another bot are in use. Say so in one line and ask by widget: **Pause so I can update my other Fortress first (recommended)** · **Continue with the older setup**. Never present older text as current, and never install from an older tools copy.
 - One widget per turn. Never send two widgets, or a widget plus a plain-text question, in one turn. Wait for the answer before the next step.
 - A typed reply answers only the newest widget. If it's unclear which option it means, send that widget again. Never apply it to an earlier question.
 - Every setup step is a widget, including which email address to protect, the time zone, the tools install, the bot inbox claim, pairing and turning on the quiet checks. Each widget has exactly one option whose label ends in "(recommended)", shown with primary style. Plain text is only for free-text answers (an address, a name) after a widget asked for them.
