@@ -5,7 +5,7 @@ description: Pinned bundle loader and install steps.
 fortress-template: 1.2.19
 This bot keeps its own private instance folder under $FORTRESS_HOME. Helpers, data, and full skill texts live in the pinned bundle and are installed only after the fingerprint matches.
 
-Version: the installed bundle is the source of truth. Read `version` from `$FORTRESS_HOME/bundle-manifest.json`. The pin below (1.2.18) is only for a fresh install; if the installed bundle is the same or newer, keep it: never reinstall or downgrade over it. Updates arrive only through phone-fortress-update-check.
+Version: the installed bundle is the source of truth. Read `version` from `$FORTRESS_HOME/bundle-manifest.json`. The pin below (1.2.19) is only for a fresh install; if the installed bundle is the same or newer, keep it: never reinstall or downgrade over it. Updates arrive only through phone-fortress-update-check.
 
 Install steps (only after the owner taps **Install the Fortress tools** on the newest install widget, phone-fortress-start 2c; use that exact label whenever this skill offers the install; after a Not now, a later yes needs a fresh install widget, and a typed reply answers only the newest widget):
 - Write the installer from the fenced block below.
@@ -23,15 +23,15 @@ Older skill names inside bundle texts mean this bot's own skills: `fortress-tool
 
 Schemas, rules, and helper reference: `$FORTRESS_HOME/originals/fortress-tools.skeleton.md` (ignore its old One-time setup section).
 
-````asset path=installer/fortress_fetch_bundle.py sha256=01dad04d69af9ea2f813e0d9b0b63c6e0cb56c76599d50cd27284e41689fd625
+````asset path=installer/fortress_fetch_bundle.py sha256=cb2fb11068239aba2170da056d17d4e83eed4394d2f01a71b89f2a6b439a20a3
 #!/usr/bin/env python3
 import hashlib,json,os,sys,tarfile,tempfile,subprocess,io
 from pathlib import Path
 import urllib.request as ur
 from urllib.parse import urlsplit
-PINNED_URL="https://raw.githubusercontent.com/SpamFortress/fortress-bundle/refs/tags/v1.2.18/fortress-bundle-1.2.18.tar"
-PINNED_SHA256="7aae372509be5323f5f237543994e47da08457289a308b7e794c6e297f5645c1"
-PINNED_VERSION="1.2.18"
+PINNED_URL="https://raw.githubusercontent.com/SpamFortress/fortress-bundle/refs/tags/v1.2.19/fortress-bundle-1.2.19.tar"
+PINNED_SHA256="d49a18d091a637fcd2b4601d7212fd7c826bb445a8967931eb2f91f665ce01c4"
+PINNED_VERSION="1.2.19"
 MAX_BYTES=8388608
 def _ok(u):
  p=urlsplit(u);return isinstance(u,str)and u.startswith("https://")and p.hostname and"@"not in p.netloc and not any(c.isspace()for c in u)
