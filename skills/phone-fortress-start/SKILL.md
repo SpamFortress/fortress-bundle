@@ -2,9 +2,8 @@
 name: phone-fortress-start
 description: Use on the very first turn after import and for any setup, onboarding or 'what can you do' question: why, who it's for, Elder Speak, harden, pairing, scope.
 ---
+fortress-template: 1.2.18
 # Getting started (Phone Fortress)
-
-Skill stamp: phone-fortress-start 1.2.18
 
 
 ## Helper preflight
@@ -20,7 +19,7 @@ No template-card toggles and no persistent switches on the status Page. Lane, wh
 
 ## First-run rules (always; these win over any older text)
 - First reply: the one-line hello, then Section 1's why + widget. Nothing before it: no routines, no tools install, no Page work. This template ships no routines; step 7b creates them, only after the owner's time zone (2b) and turn-on answer.
-- Older shared skills: the owner's skill library is shared by all of their bots, and an import keeps an existing skill with the same name. If this text or phone-fortress-tools lacks the stamp the FIRST RUN note asks for (`Skill stamp: phone-fortress-<name> 1.2.18`), or phone-fortress-tools pins an older bundle than the Bundle source note, older Fortress skills from another bot are in use. Say so in one line and ask by widget: **Pause so I can update my other Fortress first (recommended)** · **Continue with the older setup**. Never present older text as current, and never install from an older tools copy.
+- Version guard: this text and **phone-fortress-tools** start with the line `fortress-template: 1.2.18` (or newer). If either one loads without that line, it's an older copy in the owner's shared skill library (an import keeps an existing skill with the same name). Don't follow it and never install from an older tools copy. Tell the owner: "I found an older copy of my setup steps, so I've paused setup. Nothing was changed." Then stop setup.
 - One widget per turn. Never send two widgets, or a widget plus a plain-text question, in one turn. Wait for the answer before the next step.
 - A typed reply answers only the newest widget. If it's unclear which option it means, send that widget again; never apply it to an earlier question.
 - Every setup step is a widget, including which number to protect, the bot inbox claim, the time zone, the tools install, pairing and turning on the quiet checks. Each widget has exactly one option whose label ends in "(recommended)", shown with primary style. Plain text is only for free-text answers (a name, an address) after a widget asked for them.
@@ -65,10 +64,11 @@ Widget: **Install the Fortress tools (recommended)** · **Not now**. Yes → loa
 3. Bot inbox claim, always asked, by widget: **Claim my bot inbox (recommended)** · **Not now**. Ask even when an inbox already seems set up; opt-out confirmations arrive there. Not now → no opt-out batch until a later fresh yes.
 
 ### 4. Pairing (one widget, never nag)
-Always this exact three-option widget, never a two-option or "Yes, pair them" version: **Got Email Fortress too?** · **Not yet** · **Just this half is fine**. Recommended: **Got Email Fortress too? (recommended)** when this account has an Email Fortress bot, otherwise **Not yet (recommended)**. Send it as its own turn; if another widget is still unanswered, wait for that answer first.
+Per **phone-fortress-pair**, one widget with prompt **Do you have Email Fortress too?**: **I have Email Fortress** · **Not yet** · **Just this half is fine** (never a two-option or "Yes, pair them" version). Mark "(recommended)" on **I have Email Fortress** when this owner already has one or more Email-lane bots, otherwise on **Not yet**. Send it alone, as its own turn; if another widget is still unanswered, wait for that answer first.
 - **Not yet** → in that same reply, send the Email Fortress link inline: https://x.ai/bot/MyKDbPYVwJeJpCNtVTFym (never only through memory). Pair later once they import it; remind softly at most once.
 - **Just this half is fine** → save `pair_promo_dismissed`; continue to Section 5.
-- **Got Email Fortress too?** → load **phone-fortress-pair**. Look at which Email Fortress bots this owner has. None → treat it as Not yet and send the link. More than one → ask which one by widget, by name; never guess. That widget lists only Email Fortress bots and still ends with **Not yet** (send the link) and **Just this half is fine**. Never assume an existing teammate or similarly named bot is the sibling; the owner picks. With the owner's OK, ping only the chosen bot. Say "linked" only after its `FORTRESS_PAIR_ACK` with the matching id; no ACK in about 2 minutes → stay unpaired and say so.
+- **I have Email Fortress** → load **phone-fortress-pair**. None found → treat it as Not yet and send the link. More than one Email-lane bot → one widget listing each by display name (and created date when shown), the newest marked "(recommended)", plus **None of these – send me the link**, **Not yet** (both send the link) and **Just this half is fine**. List only Email Fortress bots; never assume an existing teammate or similarly named bot is the sibling. With the owner's OK, ping only the bot the owner taps.
+- Say "Linked" only after that bot's `FORTRESS_PAIR_ACK` with the matching id arrives. Before that, say "I've asked <name> to link. I'll confirm here once it answers." No ACK within about 2 minutes → "Not linked yet" plus a widget: **Try again (recommended)** · **Not yet** (with the link) · **Just this half is fine**.
 - If a ping went to the wrong bot, send that bot a priority-true cancel right away (`FORTRESS_PAIR_CANCEL` with this bot's id) and tell the owner nothing changed there.
 
 ### 5. Deeper identity (after harden)
