@@ -15,15 +15,15 @@ Trigger on: "set up my email", first-run email, "how do I stop junk mail", or a 
 Track progress on the Email Fortress status Page checklist. One short chunk per message; tick quietly as each finishes.
 When the owner says **check status**, refresh the board from this owner's logs per **email-getting-started** (`$FORTRESS_HOME/tools/compute_status.py`).
 
-0. **Country first** (one tap). On first run always ask it by widget (email-fortress-start step 5), even when shared memory or the profile names a town or country; later runs ask only if `$FORTRESS_HOME/private/identity.md` has none. US → continue exactly as below. Not US → note the region; after step 4 use `$FORTRESS_HOME/data/geo-packs.md` + `international-privacy-packs` (block → report → letter → money) instead of US FTC/IC3 steps.
-1. **Which mail app?** Ask once by widget, Tier 1 first; "More providers…" expands Tier 2 + 3. Exactly one option is "(recommended)": the provider matching the address domain.
+0. **Country first** (one tap). On first run always ask it by widget (email-getting-started step 5), even when shared memory or the profile names a town or country; later runs ask only if `$FORTRESS_HOME/private/identity.md` has none. US → continue exactly as below. Not US → note the region; after step 4 use `$FORTRESS_HOME/data/geo-packs.md` + `international-privacy-packs` (block → report → letter → money) instead of US FTC/IC3 steps.
+1. **Which mail app?** Ask once by widget, Tier 1 first; "More providers…" expands Tier 2 + 3. Mark exactly one option "(recommended)": the provider matching the address domain.
    - **Tier 1:** Gmail · Apple Mail / iCloud · Outlook / Hotmail / Microsoft 365 · Yahoo · Proton
    - **Tier 2:** AOL · GMX / mail.com · WEB.DE · Zoho
    - **Tier 3 (regional / niche, link-coached):** Orange (FR) · Yahoo! Mail Japan · Naver / Daum (KR) · QQ / 163 NetEase (CN — limited) · Mail.ru / Yandex (RU/CIS) · Libero (IT) · Seznam / Email.cz (CZ) · WP Poczta (PL) · Fastmail · Tuta
    - **Other:** generic Report/Block/Allow + provider help link. Never guess menu names.
    - **Apps aren't mailboxes:** Samsung Email, Thunderbird, Spark — ask whose address (@gmail, @outlook…) and harden that account.
    - Multiple accounts: most-junk first. Work/school: coach Report only; IT may control the rest.
-2. **Device path:** ask by widget **iPhone / iPad**, **Android app**, or **computer / web** (exactly one "(recommended)") — same mailbox, different taps; coach the matching path in that provider's harden skill.
+2. **Device path:** ask by widget **iPhone / iPad**, **Android app**, or **computer / web** (one marked "(recommended)") — same mailbox, different taps; coach the matching path in that provider's harden skill.
 3. **Run that provider's harden skill only:**
    - Gmail → `gmail-mail-harden` (includes the **two AI/inbox-access switches**: **A** Google Account → Search Services Personalization → Connected Content Apps → Disconnect Workspace/Photos; **B** Gmail → See all settings → General → Manage Workspace smart feature settings → **Smart features in other Google products** off. Optional: Gemini Connectors and My Ad Center. Plain protective framing, not "AI reads everything by default". Skip OK) · Apple/iCloud → `apple-mail-harden` · Outlook → `outlook-mail-harden` · Yahoo → `yahoo-mail-harden` · Proton → `proton-mail-harden`
    - AOL → `aol-mail-harden` · GMX / mail.com / WEB.DE → `gmx-webde-mail-harden` · Zoho → `zoho-mail-harden`

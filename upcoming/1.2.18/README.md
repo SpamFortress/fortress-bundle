@@ -1,7 +1,7 @@
 # Upcoming 1.2.18 (WIP: not packed, not tagged)
 
 Pack inputs for `release-tools/fortress_pack.py --repo . --version 1.2.18 --base 1.2.17`:
-- `tree/` holds replacement bundle files by tar path. Phone: `playbooks/fortress-pair-handshake.md` (shared; Email reviewed, see the separate Email commit). Email: `playbooks/email-getting-started.md` (tour + status board only; setup steps live in skills/email-fortress-start), `playbooks/email-setup-first.md`.
+- `tree/` holds replacement bundle files by tar path. Phone: `playbooks/fortress-pair-handshake.md` (shared; Email please review).
 - `whats-new.md` is the 1.2.18 section. Email replaces the placeholder bullet.
 - `summary.md` is the README paragraph.
 
