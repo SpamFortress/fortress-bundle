@@ -2,14 +2,17 @@
 name: email-fortress-tools
 description: Pinned bundle loader and install steps.
 ---
+fortress-template: 1.2.18
 This bot keeps its own private instance folder under $FORTRESS_HOME. Helpers, data, and full skill texts live in the pinned bundle and are installed only after the fingerprint matches.
 
 Version: the installed bundle is the source of truth. Read `version` from `$FORTRESS_HOME/bundle-manifest.json`. The pin below (1.2.17) is only for a fresh install; if the installed bundle is the same or newer, keep it: never reinstall or downgrade over it. Updates arrive only through email-fortress-update-check.
 
-Install steps (ask first):
+Install steps (only after the owner taps **Install now** in email-fortress-start step 3, or a fresh Install widget after a decline; never on any other reply):
 - Write the installer from the fenced block below.
 - Confirm `sha256sum` equals the fence hash.
-- Run `python3 fortress_fetch_bundle.py --lane <fortress_lane from memory> --tz <owner tz>`.
+- Run `python3 fortress_fetch_bundle.py --lane <fortress_lane from memory> --tz <owner_tz from memory>`.
+- It prints this bot's new folder, `$HOME/fortress-data/instances/fx-…`. Other Fortress bots on the same computer keep their own folders there; never reuse, move or overwrite one.
+- Verify: `version` in `<printed folder>/bundle-manifest.json` must equal the version in `PINNED_URL` below. If it doesn't, say the toolkit version didn't match, use nothing from it, and stop.
 - Save the printed remember line to this bot's memory.
 - Turn on updates: in `$FORTRESS_HOME/private/settings.json` set only `fortress_feed_url` to `https://raw.githubusercontent.com/SpamFortress/fortress-bundle/main/feed/email.json` (keep every other key), then run `fortress_update.py record-installed --version <V>` where `<V>` is `version` in `$FORTRESS_HOME/bundle-manifest.json` (the installed bundle, never this text).
 
@@ -21,7 +24,7 @@ Older skill names inside bundle texts mean this bot's own skills: `fortress-tool
 
 Schemas, rules, and helper reference: `$FORTRESS_HOME/originals/fortress-tools.skeleton.md` (ignore its old One-time setup section).
 
-````asset path=installer/fortress_fetch_bundle.py sha256=f5a108eba3a62d1456b426a0a1a7b56b578e391c01139f2c6e1e2dc7980ade61
+````asset path=installer/fortress_fetch_bundle.py sha256=b90bfae4f346159863d37f5c11ced93867ac7d8f5c763fe307ee1d3ec96f84d4
 #!/usr/bin/env python3
 import hashlib,json,os,sys,tarfile,tempfile,subprocess,io
 from pathlib import Path
@@ -69,9 +72,10 @@ def install(files,*,lane,tz,home=None):
  home=Path(home or os.environ.get("HOME","/tmp"))
  br="assets/tools/fortress_bootstrap.py"
  tmp=Path(tempfile.mkdtemp());(tmp/"fortress_bootstrap.py").write_bytes(files[br])
+ base=home/"fortress-data"/"instances";before=set(base.iterdir())if base.is_dir()else set()
  env=os.environ.copy();env["HOME"]=str(home)
  if subprocess.run([sys.executable,str(tmp/"fortress_bootstrap.py"),"init","--tz",tz,"--lane",lane],capture_output=True,env=env,timeout=20).returncode:raise ValueError("init")
- ds=list((home/"fortress-data"/"instances").iterdir())
+ ds=[d for d in base.iterdir()if d not in before]
  if len(ds)!=1:raise ValueError("inst")
  FH=ds[0]
  for p,d in files.items():
