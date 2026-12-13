@@ -1,10 +1,26 @@
 Verified tool and data bundle for the Phone Fortress and Email Fortress bots.
 
-The 1.2.20 tools package is `fortress-bundle-1.2.20.tar` on the `v1.2.20` tag (after the owner tags it). It is the 1.2.19 bundle plus Amazon impersonation scam tips (email verdicts and the shared gift-card pack), a "video calls aren't proof" line and an on-request practice scam example in the voice-clone guide, an optional monthly blocked-call review in the carrier guide, a plain first-run hello for both lanes, and the Email unsubscribe recheck renamed so its name matches its id. Before installing anything, the bots check its SHA-256 fingerprint:
+The 1.2.20 tools package is `fortress-bundle-1.2.20.tar` on the `v1.2.20` tag (after the owner tags it). It is the 1.2.19 bundle plus new scam warnings (Amazon, Gmail's outside-account changes, fake "Allow access" screens, fake FBI recovery contacts, veterans' benefit scams, home warranty letters, carrier phone offers, QR-code letters, "boss" gift-card emails), a practice scam example, a video-call tip, an optional monthly blocked-call check and small setup fixes. The numbered list below says what changed. Before installing anything, the bots check its SHA-256 fingerprint:
 
 ```
-0a4162691290ea4eb774f357c7c11148732af17f099d812f0b5952aa3049e814  fortress-bundle-1.2.20.tar
+3ecb48bec25bc8c98da1a605f55454abc46cee488e7923e2fae132adfcc5166e  fortress-bundle-1.2.20.tar
 ```
+
+What's new in 1.2.20:
+
+1. **Spot Amazon scams.** Real Amazon never asks for your password, a one-time code, gift cards or payment by phone, text or email, so Fortress now flags fake "your order", "Prime" and "refund" messages and tells you to check Your Orders yourself. [Amazon's scam tips](https://www.aboutamazon.com/news/retail/how-to-avoid-amazon-scams)
+2. **A video call isn't proof of who someone is.** Scammers can fake a face and a voice live on video, so hang up, call back on a number you already have, and ask for your family safe word. [Google's scam advisory](https://blog.google/innovation-and-ai/technology/safety-security/fraud-scams-advisory-december-2026/)
+3. **Practice scam example, only when you ask.** Fortress writes the kind of message a scammer could send you, using only what it already knows, and shows the fix for each detail. It's labeled as practice and never saved.
+4. **Optional monthly look at blocked calls.** Fortress can walk you through your iPhone's Unknown Callers list and your carrier's blocked calls so real callers, like your pharmacy or doctor, don't get missed. [Apple's guide](https://support.apple.com/en-us/111106)
+5. **Gmail is ending support for outside accounts.** Gmail is dropping Gmailify and POP fetching, and in January 2027 "Send mail as" for Yahoo, Outlook and similar addresses, so mail from those accounts loses Gmail's spam filter. Fortress now tells you to set up forwarding and tighten the original provider. [Google's notice](https://support.google.com/mail/answer/16604719)
+6. **Fake "Allow access" screens.** A real Google or Microsoft screen can give a scammer's app access to your mail, and changing your password won't take it back. Fortress now shows how to remove the app. [FBI warning](https://www.ic3.gov/PSA/2026/PSA260901)
+7. **Fake FBI "we'll recover your money" contacts.** The FBI's IC3 never contacts you by phone, email or social media and never charges to recover money. Fortress now flags these contacts and fake IC3 videos and sites. [FBI warning](https://www.ic3.gov/PSA/2026/PSA260720)
+8. **Scams aimed at veterans.** Look-alike VA phone numbers, fake veterans grant ads and "Veterans Savings Program" postcards are scams, and VA never charges a fee to apply. [FTC alert](https://consumer.ftc.gov/consumer-alerts/2026/11/three-new-tactics-scammers-use-go-after-va-benefits)
+9. **Fake "final notice" home warranty letters.** Some are made to look like they come from your mortgage or utility company. Fortress tells you to call that company on a number you already have. [FTC alert](https://consumer.ftc.gov/consumer-alerts/2026/12/home-warranty-letter-may-not-be-what-it-seems)
+10. **Fake carrier phone offers.** A caller posing as your carrier has you order a "free" phone, then asks you to "return" it to their address. Fortress now warns about it, with a Canada note. [Canadian Anti-Fraud Centre](https://antifraudcentre-centreantifraude.ca/features-vedette/2021/11/holiday-fetes-eng.htm)
+11. **Mailed QR-code letters.** Letters posing as a crypto wallet maker ask you to scan a QR code and enter your recovery phrase, and no real company asks for that. [Ledger's warning](https://support.ledger.com/article/physical-mail-phishing-scam)
+12. **A "boss" emailing for gift cards.** An email from a "boss" or coworker asking you to buy gift cards and send the codes is a scam, so check by calling them on a number you already have. [Singapore Police advisory](https://www.police.gov.sg/media-hub/news/2026/12/20261202_police_advisory_on_business_email_compromise_scams)
+13. **Setup polish.** The first hello is a plain "Let's get you set up", and Email Fortress's weekly check is now named "Enforced unsubscribe recheck".
 
 The 1.2.19 package remains on the `v1.2.19` tag, unchanged. It is the 1.2.18 bundle plus honest setup buttons for both lanes: "(recommended)" only on real defaults that need no hunting in settings (never on check-ins or questions about the owner's own facts), setup resumes after a pairing message, routines are created with their exact slug ids, and the updater's skill readback ignores YAML folding of the frontmatter. Before installing anything, the bots check its SHA-256 fingerprint:
 

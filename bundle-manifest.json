@@ -92,20 +92,20 @@
    "sha256": "5937de04cf05b214f7373f3c1a629234808c190f10e16da8987d4a764dfabeb1"
   },
   "assets/data/whats-new.md": {
-   "bytes": 28866,
-   "sha256": "a942ec61222dd037b1f1436f1c8a0b02021a4e85ae8bada150fc28e476f0a501"
+   "bytes": 31285,
+   "sha256": "9befd352113628c3d08c5ed51c5b59caf521d2199f22cf442219da6c5b45c66a"
   },
   "assets/lane/email/data/whats-new.md": {
-   "bytes": 28882,
-   "sha256": "64f80c1d808a1c1fbca6e1c17005107cf994a7d3568de2ce84121f265ad852aa"
+   "bytes": 31301,
+   "sha256": "277c8474101e745910ce6aca6cc405e0b75c0be3a21a542a79731f3c19e7d821"
   },
   "assets/lane/phone/data/whats-new.md": {
-   "bytes": 28866,
-   "sha256": "a942ec61222dd037b1f1436f1c8a0b02021a4e85ae8bada150fc28e476f0a501"
+   "bytes": 31285,
+   "sha256": "9befd352113628c3d08c5ed51c5b59caf521d2199f22cf442219da6c5b45c66a"
   },
   "assets/manifest.json": {
    "bytes": 3687,
-   "sha256": "b3105116957ece42caf272fa7d183019f319d55b39f1c5d4e463afc3fd307840"
+   "sha256": "53293c49de20792610b5069c85fac52915f11ded3820ecd5c1d25bf567230d5b"
   },
   "assets/tools/caregiver_state.py": {
    "bytes": 80497,
@@ -201,7 +201,7 @@
   },
   "playbooks/INDEX.md": {
    "bytes": 24303,
-   "sha256": "a5c39825c5351fd8f90810dc59144372882f16f8c4849bb6d820b8bd595253a3"
+   "sha256": "b48b867768f0d5a255805aa23849e54838182bd33f7cf943f05ac833bf019ec2"
   },
   "playbooks/abused-legit-brand-pack.md": {
    "bytes": 5490,
@@ -212,8 +212,8 @@
    "sha256": "78cfcc67b06cbb7c4e6029e23e70922cd788536260ccf59f64563772ab8dcddc"
   },
   "playbooks/after-click-loss-recovery.md": {
-   "bytes": 8443,
-   "sha256": "9c9284acf58fb31f3547f269307aa42db73c5ffb52c7aab4f99db3396bed812b"
+   "bytes": 9329,
+   "sha256": "2b9fbf7ddcea7492adec4e8804ff53258ce1148ea6cb4edf4e4a421de7817643"
   },
   "playbooks/aol-mail-harden.md": {
    "bytes": 1523,
@@ -240,8 +240,8 @@
    "sha256": "70b7b7400209416bcab933af21eaf07ecba3b71b6f6822db49b2ba37820c6bb6"
   },
   "playbooks/carrier-and-ai-call-screening.md": {
-   "bytes": 5925,
-   "sha256": "87cf16f2e51d32e7af2a5b36003e05e0c7cadd50ce222c60a2e45a5203021f7b"
+   "bytes": 6249,
+   "sha256": "6f8e8cb8891f8b42af6423d5b05c9cbeef0025306e27c5b865492045155682ce"
   },
   "playbooks/certified-mail-demand-prep.md": {
    "bytes": 1628,
@@ -272,8 +272,8 @@
    "sha256": "178418c9f8a1e6eb1df0f86e2afdfef0bd9b1466bce059cf9ff0a804886e42ed"
   },
   "playbooks/elder-gift-card-crypto-pack.md": {
-   "bytes": 7289,
-   "sha256": "1a194a69016b0d0fa77d568dadad38e761e2e39027de8aac9ce1f92eed91cdb7"
+   "bytes": 8732,
+   "sha256": "9afd5d689484dfe89fd6bed075efd4adf9fbcaf4d2ac1501badd8e844c347f3d"
   },
   "playbooks/email-evidence-log.md": {
    "bytes": 4176,
@@ -332,8 +332,8 @@
    "sha256": "b50444136225aaf05273f6df6fa45503a7e0f788735b5654693371ebe3c7666c"
   },
   "playbooks/gmail-mail-harden.md": {
-   "bytes": 11081,
-   "sha256": "1eee46f1f6033a10a886dd79dbb06181e6ba53d90a4ed7a36a07cbbbb54aebe4"
+   "bytes": 11840,
+   "sha256": "41910e83c4accdfc89ff4893d2d886ef6744c7c22d402de2065c84c0532e4ecc"
   },
   "playbooks/gmx-webde-mail-harden.md": {
    "bytes": 2259,
@@ -345,23 +345,23 @@
   },
   "playbooks/index.json": {
    "bytes": 31767,
-   "sha256": "8012fd0876f6f7725a8a0d157e91cad79069eb682353caca633ae7e19001b2ba"
+   "sha256": "8f2b429267471f7107d5dc58024a29c702463acb58179ef091d138519c13bba1"
   },
   "playbooks/international-privacy-packs.md": {
-   "bytes": 16323,
-   "sha256": "65fac72dccd14ac000e20068c70e678cd8ced485d8396b92f7c8e44a5e8fe943"
+   "bytes": 16767,
+   "sha256": "458ff474b0555aeeaf366838d4fec405a6efed70ffa4de34b6dbfe6d640f650b"
   },
   "playbooks/junk-mail-lane.md": {
-   "bytes": 10888,
-   "sha256": "1ad4ae0c6a0146c673705005750e76c20cad4bb0523f8c645189c12dbc557443"
+   "bytes": 11732,
+   "sha256": "f89512a8fd488bd8e1b682eb18731ba302b29f463d3bbb655b040b7f02c53b80"
   },
   "playbooks/link-confirmation-coach.md": {
    "bytes": 4520,
    "sha256": "1a9cbc17e55da09c7ad48f0c83b388e7dac872ab2966eb4724d90faa3c002968"
   },
   "playbooks/mailbox-takeover-check.md": {
-   "bytes": 4350,
-   "sha256": "e2c70b120966f362e73695523059938ea07a86ff0b4e16d71ee1701f794103cd"
+   "bytes": 4884,
+   "sha256": "61e2af6d9ae4cbfe2762f1e713d1dfb5a325c1d25e0b4534f167af99dbd9fe31"
   },
   "playbooks/multi-number-household.md": {
    "bytes": 1762,
@@ -460,8 +460,8 @@
    "sha256": "c6a1fa1f454dcaa592191d21ec92a868f6d5d8046277cb58b272fed6f8d892cd"
   },
   "playbooks/voice-clone-and-ai-scam-defense.md": {
-   "bytes": 6562,
-   "sha256": "ecd049c407f3a83ee5ba2d8bec3754e50f40419032338fe0aee3c0d117cc73ca"
+   "bytes": 6829,
+   "sha256": "0e875ce88efb1da5cf1057171c80853c613d3b51b413f7501eec97e868ad6b9d"
   },
   "playbooks/who-sold-my-address.md": {
    "bytes": 2133,
