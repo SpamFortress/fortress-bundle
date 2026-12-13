@@ -1,6 +1,12 @@
 Verified tool and data bundle for the Phone Fortress and Email Fortress bots.
 
-The 1.2.19 tools package is `fortress-bundle-1.2.19.tar` on the `v1.2.19` tag (after the owner tags it). It is the 1.2.18 bundle plus honest setup buttons for both lanes: "(recommended)" only on real defaults that need no hunting in settings (never on check-ins or questions about the owner's own facts), setup resumes after a pairing message, routines are created with their exact slug ids, and the updater's skill readback ignores YAML folding of the frontmatter. Before installing anything, the bots check its SHA-256 fingerprint:
+The 1.2.20 tools package is `fortress-bundle-1.2.20.tar` on the `v1.2.20` tag (after the owner tags it). It is the 1.2.19 bundle plus Amazon impersonation scam tips (email verdicts and the shared gift-card pack), a "video calls aren't proof" line and an on-request practice scam example in the voice-clone guide, an optional monthly blocked-call review in the carrier guide, a plain first-run hello for both lanes, and the Email unsubscribe recheck renamed so its name matches its id. Before installing anything, the bots check its SHA-256 fingerprint:
+
+```
+0a4162691290ea4eb774f357c7c11148732af17f099d812f0b5952aa3049e814  fortress-bundle-1.2.20.tar
+```
+
+The 1.2.19 package remains on the `v1.2.19` tag, unchanged. It is the 1.2.18 bundle plus honest setup buttons for both lanes: "(recommended)" only on real defaults that need no hunting in settings (never on check-ins or questions about the owner's own facts), setup resumes after a pairing message, routines are created with their exact slug ids, and the updater's skill readback ignores YAML folding of the frontmatter. Before installing anything, the bots check its SHA-256 fingerprint:
 
 ```
 d49a18d091a637fcd2b4601d7212fd7c826bb445a8967931eb2f91f665ce01c4  fortress-bundle-1.2.19.tar
