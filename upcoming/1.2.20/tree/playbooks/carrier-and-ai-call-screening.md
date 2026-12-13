@@ -36,6 +36,7 @@ Nomorobo, Hiya Premium, RoboKiller, Truecaller — extra pre-ring blocking. Ment
 ## Also
 - Voice-clone family code word when relevant (**voice-clone-and-ai-scam-defense**)
 - Carrier CDRs beat screenshots for serious claims
+- A caller or text posing as your carrier with a "free phone" or cheaper plan: hang up and call the carrier on the number on your bill or in its app. Never ship a phone to an address a caller gives you (Canadian Anti-Fraud Centre: https://antifraudcentre-centreantifraude.ca/features-vedette/2021/11/holiday-fetes-eng.htm).
 - After a spam call/text still lands → **spam-evidence-log** + draft-when-ready for 7726/FCC/demand
 
 ## Optional monthly check: blocked and screened calls (coaching only)

@@ -31,6 +31,7 @@ Basis: FTC "Don't trust the voice. Call the person who supposedly contacted youâ
 - Unexpected "verify your account" calls: hang up; use the official app or website you navigate to yourself.
 - Short-clip risk: a few seconds of voice can be cloned. It's fine to let unknown numbers go to voicemail / carrier or OS call screening; consider limiting public voice/video posts.
 - **A video call doesn't prove who someone is.** Scammers now face-swap and clone voices on live video calls. Hang up, call the saved number back, and use the safe word.
+- **Fake "FBI" video.** Scammers use AI-made videos of FBI leaders to send past victims to a fake IC3 site, and fake video chats with "agents" (FBI, Jul 20, 2026: https://www.ic3.gov/PSA/2026/PSA260720). A video of an official isn't proof; type www.ic3.gov yourself.
 
 ## Spoofed caller ID & "verified" calls
 - **Caller ID can be faked** â€” a call can show your bank's, the police's, a family member's, or **your own** number. Seeing a familiar number proves nothing; a phone can't prove a spoof, only show signals.

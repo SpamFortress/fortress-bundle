@@ -74,3 +74,13 @@ Never ask seed phrases, OTPs, passwords, SSN, Medicare number, card numbers, or 
 
 ## 9. Amazon impersonation calls and texts
 **Amazon call or text (Amazon's own scam-help pages).** "Amazon: your subscription is expiring / unauthorized purchase / refund" → hang up; it's ok to hang up. Amazon: it will never ask for your password, OTP, gift card details or bank card details over the phone, and never texts you to ask for personal info, payment, gift card codes, or to call a number. Check Your Orders in the Amazon app yourself. Report to Amazon (Report a scam page) and reportfraud.ftc.gov.
+
+
+## 10. VA benefit scams (veterans)
+Sources: FTC, Nov 16, 2026: https://consumer.ftc.gov/consumer-alerts/2026/11/three-new-tactics-scammers-use-go-after-va-benefits · VA: https://www.va.gov/resources/how-to-protect-your-identity-and-your-va-benefits-from-scammers/
+- **Red flags:** a phone number that looks almost like a VA hotline; social media ads for a fake veterans grant that ask for direct-deposit details; a postcard about a "Veterans Savings Program" (it doesn't exist); anyone charging upfront fees or promising a 100% rating or a fast-tracked claim.
+- **What's real:** VA never charges a fee to apply. Apply only at VA.gov or a VA office. For claim help use an accredited representative (check at https://www.va.gov/get-help-from-accredited-representative/find-rep). Never sign a blank form or a contract that pays a company a cut of benefits.
+- **If a call or message looks off:** hang up and call VA on a number from VA.gov. VA benefit scam line: 833-388-7233 (24/7).
+
+## 11. "Boss" or coworker emailing for gift cards
+Singapore Police, Dec 2, 2026: https://www.police.gov.sg/media-hub/news/2026/12/20261202_police_advisory_on_business_email_compromise_scams. An email from a "boss" or coworker asking you to buy gift cards with your own money and send the codes (promising to pay you back) is a scam. Check by calling or texting that person on a number you already have. Look for a sender address with slightly wrong spelling.
