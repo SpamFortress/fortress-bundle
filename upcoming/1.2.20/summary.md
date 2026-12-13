@@ -1,0 +1,1 @@
+It is the 1.2.19 bundle plus Amazon impersonation scam tips (email verdicts and the shared gift-card pack), a "video calls aren't proof" line and an on-request practice scam example in the voice-clone guide, an optional monthly blocked-call review in the carrier guide, a plain first-run hello for both lanes, and the Email unsubscribe recheck renamed so its name matches its id.
