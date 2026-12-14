@@ -2,17 +2,17 @@
 name: email-fortress-tools
 description: Pinned bundle loader and install steps.
 ---
-fortress-template: 1.2.20
+fortress-template: 1.2.21
 This bot keeps its own private instance folder under $FORTRESS_HOME. Helpers, data, and full skill texts live in the pinned bundle and are installed only after the fingerprint matches.
 
-Version: the installed bundle is the source of truth. Read `version` from `$FORTRESS_HOME/bundle-manifest.json`. The pin below (1.2.20) is only for a fresh install; if the installed bundle is the same or newer, keep it: never reinstall or downgrade over it. Updates arrive only through email-fortress-update-check.
+Version: the installed bundle is the source of truth. Read `version` from `$FORTRESS_HOME/bundle-manifest.json`. The pin below (1.2.21) is only for a fresh install; if the installed bundle is the same or newer, keep it: never reinstall or downgrade over it. Updates arrive only through email-fortress-update-check.
 
 Install steps (only after the owner taps **Install the Fortress tools** in email-fortress-start step 3, or that same option on a fresh install widget after a decline; never on any other reply):
 - Write the installer from the fenced block below.
 - Confirm `sha256sum` equals the fence hash.
 - Run `python3 fortress_fetch_bundle.py --lane <fortress_lane from memory> --tz <owner_tz from memory>`.
 - It refuses any bundle whose manifest `version` isn't `PINNED_VERSION` (`Fortress bundle check failed: bundle version …`), and stops with `Fortress install stopped` if the installed copy differs. On success it prints `Fortress bundle <version> installed. The fingerprint check passed (sha256 ...). Version check passed.`, then, on its last line, this bot's new folder, `$HOME/fortress-data/instances/fx-…`. Other Fortress bots on the same computer keep their own folders there; never reuse, move or overwrite one. Tell the owner in one line: "Fortress tools installed. The fingerprint check passed." Never call an install done without that printed line.
-- Pin check: read `version` in `<printed folder>/bundle-manifest.json`. It must equal `PINNED_VERSION` in the fence and the version in the Bundle source memory note. If either differs, or the installer printed `Fortress install stopped` or `Fortress bundle check failed`, say "The Fortress tools version doesn't match this template (got X, expected Y), so I've stopped setup here.", use nothing from it, and stop. If this skill's pin is older than the Bundle source note, or this text doesn't start with `fortress-template: 1.2.20` (or newer), it is an older shared copy of this skill from another bot: say so and don't install from it.
+- Pin check: read `version` in `<printed folder>/bundle-manifest.json`. It must equal `PINNED_VERSION` in the fence and the version in the Bundle source memory note. If either differs, or the installer printed `Fortress install stopped` or `Fortress bundle check failed`, say "The Fortress tools version doesn't match this template (got X, expected Y), so I've stopped setup here.", use nothing from it, and stop. If this skill's pin is older than the Bundle source note, or this text doesn't start with `fortress-template: 1.2.21` (or newer), it is an older shared copy of this skill from another bot: say so and don't install from it.
 - Save the printed remember line to this bot's memory.
 - Turn on updates: in `$FORTRESS_HOME/private/settings.json` set only `fortress_feed_url` to `https://raw.githubusercontent.com/SpamFortress/fortress-bundle/main/feed/email.json` (keep every other key), then run `fortress_update.py record-installed --version <V>` where `<V>` is `version` in `$FORTRESS_HOME/bundle-manifest.json` (the installed bundle, never this text).
 
@@ -24,15 +24,15 @@ Older skill names inside bundle texts mean this bot's own skills: `fortress-tool
 
 Schemas, rules, and helper reference: `$FORTRESS_HOME/originals/fortress-tools.skeleton.md` (ignore its old One-time setup section).
 
-````asset path=installer/fortress_fetch_bundle.py sha256=f4b3e134994b491ca58f24fedf398f57d1d01fc71aa9e429b971ea9b01e17f8c
+````asset path=installer/fortress_fetch_bundle.py sha256=61f9170b2d3b1ea60645337756bd8eb3efab52437daa973514a59c5724cfc870
 #!/usr/bin/env python3
 import hashlib,json,os,sys,tarfile,tempfile,subprocess,io
 from pathlib import Path
 import urllib.request as ur
 from urllib.parse import urlsplit
-PINNED_URL="https://raw.githubusercontent.com/SpamFortress/fortress-bundle/refs/tags/v1.2.20/fortress-bundle-1.2.20.tar"
-PINNED_SHA256="3ecb48bec25bc8c98da1a605f55454abc46cee488e7923e2fae132adfcc5166e"
-PINNED_VERSION="1.2.20"
+PINNED_URL="https://raw.githubusercontent.com/SpamFortress/fortress-bundle/refs/tags/v1.2.21/fortress-bundle-1.2.21.tar"
+PINNED_SHA256="7548bf6ad22f3c3c021181b4e7ce2e00d50e10f142e185ff6bb861f5444eba29"
+PINNED_VERSION="1.2.21"
 MAX_BYTES=8388608
 def _ok(u):
  p=urlsplit(u);return isinstance(u,str)and u.startswith("https://")and p.hostname and"@"not in p.netloc and not any(c.isspace()for c in u)
