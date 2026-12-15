@@ -1,6 +1,16 @@
 Verified tool and data bundle for the Phone Fortress and Email Fortress bots.
 
-The 1.2.20 tools package is `fortress-bundle-1.2.20.tar` on the `v1.2.20` tag (after the owner tags it). It is the 1.2.19 bundle plus new scam warnings (Amazon, Gmail's outside-account changes, fake "Allow access" screens, fake FBI recovery contacts, veterans' benefit scams, home warranty letters, carrier phone offers, QR-code letters, "boss" gift-card emails), a practice scam example, a video-call tip, an optional monthly blocked-call check and small setup fixes. The numbered list below says what changed. Before installing anything, the bots check its SHA-256 fingerprint:
+The 1.2.21 tools package is `fortress-bundle-1.2.21.tar` on the `v1.2.21` tag (after the owner tags it). It is the 1.2.20 bundle plus one fix: the Email setup skill was trimmed to fit the size limit for a skill, with no behavior change. The numbered list below says what changed. Before installing anything, the bots check its SHA-256 fingerprint:
+
+```
+7548bf6ad22f3c3c021181b4e7ce2e00d50e10f142e185ff6bb861f5444eba29  fortress-bundle-1.2.21.tar
+```
+
+What's new in 1.2.21:
+
+1. **Email setup skill trimmed to fit the size limit.** The Email Fortress setup skill was over the size limit for a skill, so it was shortened to fit. It works the same as before: every setup step, choice and safety rule is kept. The details for the five quiet checks (their ids, names, schedules and exact prompts) now live in the bundled quiet-checks guide, which setup reads when it creates them.
+
+The 1.2.20 package remains on the `v1.2.20` tag, unchanged. It is the 1.2.19 bundle plus new scam warnings (Amazon, Gmail's outside-account changes, fake "Allow access" screens, fake FBI recovery contacts, veterans' benefit scams, home warranty letters, carrier phone offers, QR-code letters, "boss" gift-card emails), a practice scam example, a video-call tip, an optional monthly blocked-call check and small setup fixes. The numbered list below says what changed. Before installing anything, the bots check its SHA-256 fingerprint:
 
 ```
 3ecb48bec25bc8c98da1a605f55454abc46cee488e7923e2fae132adfcc5166e  fortress-bundle-1.2.20.tar

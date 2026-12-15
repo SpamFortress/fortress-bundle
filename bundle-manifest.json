@@ -1,6 +1,6 @@
 {
  "format": "fortress-bundle/1",
- "version": "1.2.20",
+ "version": "1.2.21",
  "sources": {
   "email_candidate_sha256": "dc3614e5253111c7efe3fa6e46cd2570d59cfc6612ab8d53f771f5bf64064dd7",
   "lane_map_sha256": "771f804dc681f27ea405f85b2fc1d5c4d1c819fbff41244e7d26049d04925aab",
@@ -92,20 +92,20 @@
    "sha256": "5937de04cf05b214f7373f3c1a629234808c190f10e16da8987d4a764dfabeb1"
   },
   "assets/data/whats-new.md": {
-   "bytes": 31285,
-   "sha256": "9befd352113628c3d08c5ed51c5b59caf521d2199f22cf442219da6c5b45c66a"
+   "bytes": 31864,
+   "sha256": "609000a1e2d531e93fd30c529feb4998f9064bcf465f3928f82d535930bc4ab2"
   },
   "assets/lane/email/data/whats-new.md": {
-   "bytes": 31301,
-   "sha256": "277c8474101e745910ce6aca6cc405e0b75c0be3a21a542a79731f3c19e7d821"
+   "bytes": 31880,
+   "sha256": "a215f769415b4255a9e816e0b6eeb49d3bd71b2c8baa6c5f85808c8a623b3976"
   },
   "assets/lane/phone/data/whats-new.md": {
-   "bytes": 31285,
-   "sha256": "9befd352113628c3d08c5ed51c5b59caf521d2199f22cf442219da6c5b45c66a"
+   "bytes": 31864,
+   "sha256": "609000a1e2d531e93fd30c529feb4998f9064bcf465f3928f82d535930bc4ab2"
   },
   "assets/manifest.json": {
    "bytes": 3687,
-   "sha256": "53293c49de20792610b5069c85fac52915f11ded3820ecd5c1d25bf567230d5b"
+   "sha256": "2a5f720052657c7a0c7efeb59de5b02f753c6c99d48a4e2ef95904180bdd2b77"
   },
   "assets/tools/caregiver_state.py": {
    "bytes": 80497,
@@ -201,7 +201,7 @@
   },
   "playbooks/INDEX.md": {
    "bytes": 24303,
-   "sha256": "b48b867768f0d5a255805aa23849e54838182bd33f7cf943f05ac833bf019ec2"
+   "sha256": "00b21ef51e6d285919b2c66adde73d4ea1bb250b6733ee418aee7c5cb633f18e"
   },
   "playbooks/abused-legit-brand-pack.md": {
    "bytes": 5490,
@@ -280,8 +280,8 @@
    "sha256": "de1a0022ac6a4627b30aa47ac45e2fb4a51f1047be2f05f78582ab058980a858"
   },
   "playbooks/email-fortress-checks.md": {
-   "bytes": 4999,
-   "sha256": "4696c77c6b9720a7f2daa3877c4013e13a149de5a1de7ca46ea133f3b182e173"
+   "bytes": 5245,
+   "sha256": "66ab552241ed1c05439c4acd21bd160a427ba80e6dbd9a7d965067d5a620a937"
   },
   "playbooks/email-getting-started.md": {
    "bytes": 23277,
@@ -345,7 +345,7 @@
   },
   "playbooks/index.json": {
    "bytes": 31767,
-   "sha256": "8f2b429267471f7107d5dc58024a29c702463acb58179ef091d138519c13bba1"
+   "sha256": "b90e41751f1220e9109abf192e655bd5459085704f0cac5c094eec28692b1384"
   },
   "playbooks/international-privacy-packs.md": {
    "bytes": 16767,
