@@ -1,0 +1,1 @@
+It is the 1.2.21 bundle plus three additions from the Dec 17 marketplace scout: spotting when a company sells support-call recordings for AI training and drafting the opt-out, closing old accounts only with proof, and a warning about repeated loan-offer voicemails. The numbered list below says what changed.

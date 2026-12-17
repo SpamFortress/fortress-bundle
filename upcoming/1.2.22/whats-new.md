@@ -1,0 +1,7 @@
+# Fortress 1.2.22: what's new
+
+1. **Opt out when a company sells support-call recordings for AI training.** Some companies' privacy notices now say they sell recordings of customer-support calls to AI model developers. Email Fortress now spots that wording, points you to the company's own opt-out, and drafts the opt-out request for you to review and submit yourself. It never submits for you. [Uber's privacy notice](https://www.uber.com/legal/en/document/?name=privacy-notice), updated Dec 4, 2026, is a real example.
+2. **Closing old accounts, with proof.** For an account you want gone, Email Fortress finds the site's own deletion steps, warns you what closing it could lose, and marks the account closed only once there's proof, such as a confirmation email. It only guides you: it never signs in or deletes anything for you.
+3. **Repeated voicemails about loans you never applied for.** Voicemails that keep coming about a "loan update" or a loan you never applied for, pushing you to call back now, are a scam sign. Phone Fortress now tells you not to call back and not to call any "opt out" number, and to log and report both the caller-ID number and any call-back number in the voicemail. [AARP's warning, via the Detroit Free Press](https://www.freep.com/story/money/personal-finance/susan-tompor/2026/12/14/loan-scams-voicemail-phones-aarp-warning/93160511007/)
+
+Your setup stays as it was. This update doesn't touch your settings, safe list, opt-ins, logs or caregiver choices, and it doesn't re-run setup.
